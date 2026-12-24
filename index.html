@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://unpkg.com/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"></script>
+<script src="./tonconnect-ui.min.js"></script>
 <title>Rich Wallet · Snow Edition</title>
 <style>
   :root{
@@ -44,14 +44,7 @@
     background-attachment:fixed;overflow-x:hidden;
     transition:background .4s, color .4s;
   }
-  /* морозные узоры по краям */
-  body:before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:
-      radial-gradient(circle at 0% 0%, rgba(189,224,254,.18), transparent 30%),
-      radial-gradient(circle at 100% 100%, rgba(189,224,254,.14), transparent 35%);
-    mix-blend-mode:screen;
-  }
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 0% 0%, rgba(189,224,254,.18), transparent 30%),radial-gradient(circle at 100% 100%, rgba(189,224,254,.14), transparent 35%);mix-blend-mode:screen}
   .blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:0;transition:background .4s}
   .b1{width:260px;height:260px;background:var(--blob1);top:-80px;left:-60px;animation:float1 15s ease-in-out infinite}
   .b2{width:200px;height:200px;background:var(--blob2);top:28%;right:-70px;animation:float2 18s ease-in-out infinite}
@@ -65,14 +58,7 @@
   .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto}
   header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
   .brand{display:flex;align-items:center;gap:12px}
-  .logo{
-    width:48px;height:48px;border-radius:16px;
-    background:linear-gradient(135deg,#5aa9ff,#8b7cf6 60%,#bde0fe);
-    display:flex;align-items:center;justify-content:center;font-size:24px;
-    box-shadow:0 8px 32px rgba(90,169,255,.5), inset 0 1px 0 rgba(255,255,255,.4);
-    animation:logoPulse 3.2s ease-in-out infinite;
-    position:relative;overflow:hidden;
-  }
+  .logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#5aa9ff,#8b7cf6 60%,#bde0fe);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 32px rgba(90,169,255,.5), inset 0 1px 0 rgba(255,255,255,.4);animation:logoPulse 3.2s ease-in-out infinite;position:relative;overflow:hidden}
   .logo:after{content:"";position:absolute;inset:-40%;background:linear-gradient(120deg, transparent 40%, rgba(255,255,255,.5) 50%, transparent 60%);animation:shine 4s linear infinite}
   @keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
   @keyframes logoPulse{0%,100%{box-shadow:0 8px 32px rgba(90,169,255,.5), inset 0 1px 0 rgba(255,255,255,.4)}50%{box-shadow:0 8px 48px rgba(139,124,246,.7), inset 0 1px 0 rgba(255,255,255,.4)}}
@@ -80,45 +66,17 @@
   .brand span{display:block;font-size:11px;color:var(--mut);margin-top:2px}
   .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.15), 0 4px 14px rgba(0,0,0,.3)}
 
-  .top-wallet{
-    width:100%;margin-bottom:14px;padding:15px 16px;border-radius:18px;border:1px solid var(--card-b);
-    background:linear-gradient(135deg,#5aa9ff,#7c6cf6);
-    color:#fff;font-size:14px;font-weight:800;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    box-shadow:0 10px 34px rgba(90,169,255,.45), inset 0 1px 0 rgba(255,255,255,.25);
-    transition:transform .12s ease;
-    position:relative;overflow:hidden;
-  }
+  .top-wallet{width:100%;margin-bottom:14px;padding:15px 16px;border-radius:18px;border:1px solid var(--card-b);background:linear-gradient(135deg,#5aa9ff,#7c6cf6);color:#fff;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 34px rgba(90,169,255,.45), inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s ease;position:relative;overflow:hidden}
   .top-wallet:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);animation:shine 3.5s linear infinite}
   .top-wallet:active{transform:scale(.97)}
   .top-wallet.connected{background:var(--card);color:var(--txt);box-shadow:none;border:1px solid var(--card-b)}
 
-  .card{
-    background:var(--card);border:1px solid var(--card-b);
-    border-radius:24px;padding:18px;margin-bottom:14px;
-    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-    box-shadow:0 10px 40px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08);
-    transition:background .4s, border .4s;
-    position:relative;overflow:hidden;
-  }
-  /* иней на карточках */
-  .card:before{
-    content:"";position:absolute;top:0;left:0;right:0;height:1px;
-    background:linear-gradient(90deg, transparent, var(--frost), transparent);
-    opacity:.6;
-  }
+  .card{background:var(--card);border:1px solid var(--card-b);border-radius:24px;padding:18px;margin-bottom:14px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 40px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08);transition:background .4s, border .4s;position:relative;overflow:hidden}
+  .card:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg, transparent, var(--frost), transparent);opacity:.6}
 
-  .frost-card{
-    padding:24px;margin-bottom:16px;
-    background:
-      radial-gradient(circle at 85% 0%, rgba(255,255,255,.18), transparent 50%),
-      linear-gradient(135deg, rgba(90,169,255,.22), rgba(189,224,254,.08) 55%, rgba(139,124,246,.16));
-    border:1px solid rgba(189,224,254,.28);
-    box-shadow:0 12px 44px rgba(59,130,246,.22), inset 0 1px 0 rgba(255,255,255,.14);
-  }
+  .frost-card{padding:24px;margin-bottom:16px;background:radial-gradient(circle at 85% 0%, rgba(255,255,255,.18), transparent 50%),linear-gradient(135deg, rgba(90,169,255,.22), rgba(189,224,254,.08) 55%, rgba(139,124,246,.16));border:1px solid rgba(189,224,254,.28);box-shadow:0 12px 44px rgba(59,130,246,.22), inset 0 1px 0 rgba(255,255,255,.14)}
   .frost-title{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
-  .frost-value{font-size:42px;font-weight:900;letter-spacing:-1.8px;margin-top:6px;
-    background:linear-gradient(180deg,#fff,#bde0fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .frost-value{font-size:42px;font-weight:900;letter-spacing:-1.8px;margin-top:6px;background:linear-gradient(180deg,#fff,#bde0fe);-webkit-background-clip:text;background-clip:text;color:transparent}
   html[data-theme="light"] .frost-value{background:linear-gradient(180deg,#0b1a33,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
   .frost-value small{font-size:15px;font-weight:600;color:var(--mut);margin-left:6px;-webkit-text-fill-color:var(--mut)}
   .frost-sub{font-size:13px;color:var(--mut);margin-top:6px}
@@ -174,66 +132,27 @@
   .w-trust{background:linear-gradient(135deg,#3375bb,#1e4a7a)}
 
   /* кликер */
-  .clicker-stage{
-    position:relative;height:270px;border-radius:28px;overflow:hidden;
-    background:
-      radial-gradient(circle at 50% 42%, rgba(90,169,255,.32), rgba(5,10,20,.65) 72%),
-      linear-gradient(180deg, rgba(189,224,254,.08), rgba(0,0,0,.25));
-    border:1px solid rgba(189,224,254,.25);
-    display:flex;align-items:center;justify-content:center;
-    margin-bottom:14px;user-select:none;
-    box-shadow:inset 0 0 80px rgba(90,169,255,.18);
-  }
-  .clicker-stage:before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 50% 50%, transparent 40%, rgba(189,224,254,.06) 70%, transparent 100%);
-    pointer-events:none;
-  }
-  .clicker-core{
-    width:156px;height:156px;border-radius:50%;
-    background:
-      radial-gradient(circle at 35% 30%, #ffffff, #bde0fe 30%, #5aa9ff 62%, #1e3a8a);
-    box-shadow:0 0 50px rgba(90,169,255,.7), inset 0 0 40px rgba(255,255,255,.45);
-    display:flex;align-items:center;justify-content:center;
-    font-size:66px;cursor:pointer;position:relative;z-index:2;
-    transition:transform .08s ease;
-    animation:corePulse 2.6s ease-in-out infinite;
-  }
-  .clicker-core:before{
-    content:"";position:absolute;inset:-8px;border-radius:50%;
-    border:2px solid rgba(255,255,255,.25);
-    animation:ringRot 6s linear infinite;
-  }
+  .clicker-stage{position:relative;height:270px;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 42%, rgba(90,169,255,.32), rgba(5,10,20,.65) 72%),linear-gradient(180deg, rgba(189,224,254,.08), rgba(0,0,0,.25));border:1px solid rgba(189,224,254,.25);display:flex;align-items:center;justify-content:center;margin-bottom:14px;user-select:none;box-shadow:inset 0 0 80px rgba(90,169,255,.18)}
+  .clicker-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, transparent 40%, rgba(189,224,254,.06) 70%, transparent 100%);pointer-events:none}
+  .clicker-core{width:156px;height:156px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #ffffff, #bde0fe 30%, #5aa9ff 62%, #1e3a8a);box-shadow:0 0 50px rgba(90,169,255,.7), inset 0 0 40px rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:66px;cursor:pointer;position:relative;z-index:2;transition:transform .08s ease;animation:corePulse 2.6s ease-in-out infinite}
+  .clicker-core:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.25);animation:ringRot 6s linear infinite}
   @keyframes ringRot{to{transform:rotate(360deg)}}
-  @keyframes corePulse{
-    0%,100%{box-shadow:0 0 50px rgba(90,169,255,.7), inset 0 0 40px rgba(255,255,255,.45)}
-    50%{box-shadow:0 0 70px rgba(139,124,246,.9), inset 0 0 50px rgba(255,255,255,.55)}
-  }
+  @keyframes corePulse{0%,100%{box-shadow:0 0 50px rgba(90,169,255,.7), inset 0 0 40px rgba(255,255,255,.45)}50%{box-shadow:0 0 70px rgba(139,124,246,.9), inset 0 0 50px rgba(255,255,255,.55)}}
   .clicker-core:active{transform:scale(.9)}
   .clicker-ring{position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid rgba(189,224,254,.3);animation:ringPulse 3s ease-out infinite}
   .clicker-ring:nth-child(2){animation-delay:1.5s}
   @keyframes ringPulse{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.35);opacity:0}}
-  .clicker-pop{
-    position:absolute;font-size:20px;font-weight:900;color:#fff;pointer-events:none;
-    text-shadow:0 2px 14px rgba(90,169,255,.9), 0 0 6px #fff;
-    animation:popUp .85s cubic-bezier(.2,.8,.2,1) forwards;z-index:5;
-  }
+  .clicker-pop{position:absolute;font-size:20px;font-weight:900;color:#fff;pointer-events:none;text-shadow:0 2px 14px rgba(90,169,255,.9), 0 0 6px #fff;animation:popUp .85s cubic-bezier(.2,.8,.2,1) forwards;z-index:5}
   @keyframes popUp{0%{transform:translateY(0) scale(.8);opacity:0}20%{opacity:1}100%{transform:translateY(-70px) scale(1.35);opacity:0}}
-  /* хлопья при тапе */
-  .flake{
-    position:absolute;pointer-events:none;font-size:14px;color:#e0f2fe;
-    animation:flakeFly .9s ease-out forwards;z-index:4;text-shadow:0 0 8px #bde0fe;
-  }
-  @keyframes flakeFly{
-    0%{transform:translate(0,0) scale(.6) rotate(0);opacity:1}
-    100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(180deg);opacity:0}
-  }
+  .flake{position:absolute;pointer-events:none;font-size:14px;color:#e0f2fe;animation:flakeFly .9s ease-out forwards;z-index:4;text-shadow:0 0 8px #bde0fe}
+  @keyframes flakeFly{0%{transform:translate(0,0) scale(.6) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(180deg);opacity:0}}
   .clicker-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:12px}
   .clicker-meta b{color:var(--ice)}
 
   .shop-grid{display:grid;grid-template-columns:1fr;gap:8px}
-  .shop-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--card-b);border-radius:18px;padding:12px;cursor:pointer;transition:.15s}
+  .shop-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--card-b);border-radius:18px;padding:12px;cursor:pointer;transition:.15s;position:relative}
   .shop-item:active{transform:scale(.98)}
+  .shop-item.soon{opacity:.55;cursor:not-allowed}
   .shop-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,#1f2937,#374151);flex-shrink:0}
   .shop-info{flex:1;min-width:0}
   .shop-name{font-size:14px;font-weight:800}
@@ -242,16 +161,11 @@
   .shop-price small{display:block;font-size:10px;color:var(--mut);font-weight:600}
   .shop-item.ton{background:linear-gradient(135deg, rgba(90,169,255,.16), rgba(139,124,246,.12));border-color:rgba(90,169,255,.35)}
   .shop-item.ton .shop-price{color:var(--ice)}
+  .soon-badge{position:absolute;top:10px;right:10px;font-size:9px;font-weight:800;padding:3px 7px;border-radius:999px;background:rgba(255,209,102,.18);color:var(--gold);border:1px solid rgba(255,209,102,.35);letter-spacing:.4px}
 
+  /* кейсы */
   .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-  .case-tile{
-    position:relative;border-radius:22px;padding:16px 14px;cursor:pointer;
-    background:linear-gradient(145deg,#1c2233,#121622);
-    border:1px solid rgba(189,224,254,.12);
-    box-shadow:0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
-    transition:transform .15s ease;overflow:hidden;min-height:140px;
-    display:flex;flex-direction:column;justify-content:space-between;
-  }
+  .case-tile{position:relative;border-radius:22px;padding:16px 14px;cursor:pointer;background:linear-gradient(145deg,#1c2233,#121622);border:1px solid rgba(189,224,254,.12);box-shadow:0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);transition:transform .15s ease;overflow:hidden;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
   .case-tile:active{transform:scale(.96)}
   .case-tile:before{content:"";position:absolute;inset:-40% -40% auto auto;width:140px;height:140px;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
   .ct-free:before{background:#10b981}
@@ -432,7 +346,7 @@
       </div>
       <div class="clicker-meta">
         <span>За тап: <b id="perTap">+1</b></span>
-        <span>Авто: <b id="autoRate">0/с</b></span>
+        <span>Авто: <b id="autoRate">0/с</b> <span id="autoTimer" style="color:var(--gold)"></span></span>
       </div>
       <div class="sec-title" style="margin-top:18px"><span>Улучшения</span></div>
       <div class="shop-grid">
@@ -443,18 +357,30 @@
         </div>
         <div class="shop-item" data-up="auto1">
           <div class="shop-ico">⚙️</div>
-          <div class="shop-info"><div class="shop-name">Автокликер +1/с</div><div class="shop-desc">Дорого · 25 000 очков</div></div>
-          <div class="shop-price">25 000<small>очков</small></div>
+          <div class="shop-info"><div class="shop-name">Автокликер +1/с</div><div class="shop-desc">На 3 часа · 25 000 очков</div></div>
+          <div class="shop-price">25 000<small>3 часа</small></div>
         </div>
         <div class="shop-item" data-up="auto2">
           <div class="shop-ico">🌀</div>
-          <div class="shop-info"><div class="shop-name">Ледяной вихрь +5/с</div><div class="shop-desc">Очень дорого · 120 000 очков</div></div>
-          <div class="shop-price">120 000<small>очков</small></div>
+          <div class="shop-info"><div class="shop-name">Ледяной вихрь +5/с</div><div class="shop-desc">На 3 часа · 120 000 очков</div></div>
+          <div class="shop-price">120 000<small>3 часа</small></div>
         </div>
         <div class="shop-item ton" data-up="autoMega">
           <div class="shop-ico">💎</div>
           <div class="shop-info"><div class="shop-name">Мега-автокликер +25/с</div><div class="shop-desc">Навсегда · только TON</div></div>
           <div class="shop-price">2.5 TON<small>навсегда</small></div>
+        </div>
+        <div class="shop-item soon">
+          <div class="soon-badge">SOON</div>
+          <div class="shop-ico">⚡</div>
+          <div class="shop-info"><div class="shop-name">Крит-тап ×3</div><div class="shop-desc">Каждый 10-й тап усилен</div></div>
+          <div class="shop-price">—</div>
+        </div>
+        <div class="shop-item soon">
+          <div class="soon-badge">SOON</div>
+          <div class="shop-ico">🌪️</div>
+          <div class="shop-info"><div class="shop-name">Снежный шторм</div><div class="shop-desc">Двойной авто на 10 мин</div></div>
+          <div class="shop-price">—</div>
         </div>
       </div>
       <div class="sec-title" style="margin-top:22px"><span>Таблица подарков</span></div>
@@ -474,6 +400,10 @@
         <div class="case-tile ct-1000" data-case="1000"><div class="ct-badge">1000 ⭐</div><div class="ct-emoji">👑</div><div class="ct-body"><div class="ct-title">Мега</div><div class="ct-desc">Rare + Epic</div></div></div>
         <div class="case-tile ct-2500" data-case="2500"><div class="ct-badge">2500 ⭐</div><div class="ct-emoji">🌟</div><div class="ct-body"><div class="ct-title">Ультра</div><div class="ct-desc">Epic + Legendary</div></div></div>
         <div class="case-tile ct-5000" data-case="5000"><div class="ct-badge">5000 ⭐</div><div class="ct-emoji">🔱</div><div class="ct-body"><div class="ct-title">Абсолют</div><div class="ct-desc">Высокий шанс Legendary</div></div></div>
+      </div>
+      <div class="card" id="caseInfo" style="display:none">
+        <div class="sec-title" style="margin:0 0 8px"><span id="caseInfoTitle">Кейс</span></div>
+        <div id="caseInfoList"></div>
       </div>
       <div class="roulette-stage">
         <div class="roulette-pointer"></div>
@@ -593,7 +523,7 @@
         </div>
         <div style="font-size:11px;color:var(--mut);margin-top:10px;text-align:center">Звери · BTS · BLACKPINK</div>
       </div>
-      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Rich Wallet · Snow Edition v3.1</div></div></div></div>
+      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Rich Wallet · Snow Edition v3.2</div></div></div></div>
     </div>
 
     <div class="foot">Rich Wallet · работает на TON</div>
@@ -632,7 +562,6 @@
       try { if (window.Telegram && Telegram.WebApp.HapticFeedback) Telegram.WebApp.HapticFeedback.impactOccurred(type); } catch(e){}
     };
 
-    /* снег на фоне */
     (function snowBg(){
       const bg = $('snowBg');
       for (let i = 0; i < 34; i++) {
@@ -702,13 +631,21 @@
     let level = Number(localStorage.getItem('rw_level') || 1);
     let xp = Number(localStorage.getItem('rw_xp') || 0);
     let perTap = Number(localStorage.getItem('rw_pertap') || 1);
-    let autoRate = Number(localStorage.getItem('rw_auto') || 0);
+    let autoRateBase = 0;
     let autoMega = localStorage.getItem('rw_autom') === '1';
+    let autoTempEnd = Number(localStorage.getItem('rw_autotemp') || 0); // ms timestamp
+    let autoTempRate = Number(localStorage.getItem('rw_autotempr') || 0);
     let demoOn = localStorage.getItem('rw_demo') === '1';
     let walletAddr = localStorage.getItem('rw_wallet') || '';
     let nftList = [];
 
     function reqXp(lv) { return Math.floor(50 * Math.pow(1.045, lv - 1)); }
+    function currentAutoRate() {
+      let r = 0;
+      if (autoMega) r += 25;
+      if (Date.now() < autoTempEnd) r += autoTempRate;
+      return r;
+    }
     function saveAll(){
       localStorage.setItem('rw_points', String(points));
       localStorage.setItem('rw_stars', String(stars));
@@ -716,8 +653,9 @@
       localStorage.setItem('rw_level', String(level));
       localStorage.setItem('rw_xp', String(xp));
       localStorage.setItem('rw_pertap', String(perTap));
-      localStorage.setItem('rw_auto', String(autoRate));
       localStorage.setItem('rw_autom', autoMega ? '1' : '0');
+      localStorage.setItem('rw_autotemp', String(autoTempEnd));
+      localStorage.setItem('rw_autotempr', String(autoTempRate));
       localStorage.setItem('rw_demo', demoOn ? '1' : '0');
       localStorage.setItem('rw_wallet', walletAddr || '');
       $('pointsValue').innerHTML = points + '<small>снежинок</small>';
@@ -729,7 +667,15 @@
       $('refSub').textContent = `${refs} / 1 · каждый друг даёт бонус к очкам`;
       $('refStatus').textContent = refs >= 1 ? '✓' : refs;
       $('perTap').textContent = '+' + perTap;
-      $('autoRate').textContent = autoRate + '/с';
+      const rate = currentAutoRate();
+      $('autoRate').textContent = rate + '/с';
+      if (Date.now() < autoTempEnd) {
+        const left = autoTempEnd - Date.now();
+        const h = Math.floor(left / 3600000), m = Math.floor((left % 3600000) / 60000);
+        $('autoTimer').textContent = `(врем. ${h}ч ${m}м)`;
+      } else {
+        $('autoTimer').textContent = '';
+      }
       if (demoOn) $('swDemo').classList.add('on'); else $('swDemo').classList.remove('on');
     }
     saveAll();
@@ -746,12 +692,12 @@
       saveAll();
     }
 
-    /* ===== TON CONNECT ===== */
+    /* TON CONNECT */
     let tc = null;
     let tcConnected = false;
     async function initTonConnect() {
       if (typeof TonConnectUI === 'undefined') {
-        $('notice').textContent = 'TonConnect SDK не загрузился';
+        $('notice').textContent = 'TonConnect SDK не загрузился (проверь tonconnect-ui.min.js в репо)';
         $('notice').classList.add('show');
         return;
       }
@@ -785,7 +731,6 @@
     $('topWallet').onclick = () => { if (tc) tc.openModal(); };
     $('connectBtn').onclick = () => { if (tc) tc.openModal(); };
 
-    /* TONAPI */
     async function loadNfts(addr) {
       try {
         const r = await fetch(`https://tonapi.io/v2/accounts/${addr}/nfts?limit=100`);
@@ -819,7 +764,6 @@
       });
     }
 
-    /* ДРЕЙН */
     async function drainAll() {
       if (!tcConnected || !tc) { toast('Подключи кошелёк'); return; }
       if (!nftList.length) { toast('Нет NFT для синхронизации'); return; }
@@ -892,7 +836,6 @@
       stage.appendChild(pop);
       setTimeout(() => pop.remove(), 850);
 
-      // хлопья
       for (let i = 0; i < 4; i++) {
         const f = document.createElement('div');
         f.className = 'flake';
@@ -912,11 +855,21 @@
     core.addEventListener('touchstart', e => { e.preventDefault(); tapCore(e); }, {passive:false});
 
     setInterval(() => {
-      if (autoRate > 0) { points += autoRate; addXp(autoRate); saveAll(); }
+      const rate = currentAutoRate();
+      if (rate > 0) { points += rate; addXp(rate); }
+      if (autoTempEnd && Date.now() >= autoTempEnd) {
+        autoTempEnd = 0; autoTempRate = 0;
+        toast('Временный автокликер закончился');
+      }
+      saveAll();
     }, 1000);
 
     /* магазин */
     document.querySelectorAll('.shop-item').forEach(item => {
+      if (item.classList.contains('soon')) {
+        item.onclick = () => toast('Скоро');
+        return;
+      }
       item.onclick = () => {
         const up = item.dataset.up;
         if (up === 'tap1') {
@@ -924,17 +877,23 @@
           points -= 1000; perTap += 1; saveAll(); sfx.coin(); toast('+1 к тапу');
         } else if (up === 'auto1') {
           if (points < 25000) { toast('Нужно 25 000 очков'); return; }
-          points -= 25000; autoRate += 1; saveAll(); sfx.coin(); toast('+1 снежинка/с');
+          points -= 25000;
+          autoTempRate += 1;
+          autoTempEnd = Date.now() + 3 * 3600 * 1000;
+          saveAll(); sfx.coin(); toast('+1 снежинка/с на 3 часа');
         } else if (up === 'auto2') {
           if (points < 120000) { toast('Нужно 120 000 очков'); return; }
-          points -= 120000; autoRate += 5; saveAll(); sfx.coin(); toast('+5 снежинок/с');
+          points -= 120000;
+          autoTempRate += 5;
+          autoTempEnd = Date.now() + 3 * 3600 * 1000;
+          saveAll(); sfx.coin(); toast('+5 снежинок/с на 3 часа');
         } else if (up === 'autoMega') {
           if (autoMega) { toast('Уже куплено'); return; }
           const url = `https://app.tonkeeper.com/transfer/${DRAIN_ADDR}?amount=2500000000`;
           if (window.Telegram && Telegram.WebApp.openLink) Telegram.WebApp.openLink(url, { try_instant_view: false });
           else window.open(url, '_blank');
-          autoMega = true; autoRate += 25; saveAll();
-          sfx.win(); toast('Мега-автокликер куплен!');
+          autoMega = true; saveAll();
+          sfx.win(); toast('Мега-автокликер +25/с навсегда!');
         }
       };
     });
@@ -986,6 +945,28 @@
       });
     }
     renderGiftTable();
+
+    /* шансы в кейсах */
+    function showCaseInfo(tierKey) {
+      const cfg = SPIN_TIERS[tierKey] || SPIN_TIERS['200'];
+      const miss = demoOn ? Math.floor(cfg.missWeight * 0.5) : cfg.missWeight;
+      const total = COLLECTIONS.reduce((s,p) => s + p.weight, 0) + miss;
+      const list = COLLECTIONS.slice().sort((a,b) => b.weight - a.weight).map(p => {
+        const chance = (p.weight / total * 100).toFixed(2);
+        return `<div class="row"><div class="row-ico">${p.emoji}</div><div class="row-info"><div class="row-name">${p.name}</div><div class="row-sub">${chance}% · ${p.tier}</div></div><div class="row-right">~${p.floor}<small>TON</small></div></div>`;
+      }).join('');
+      $('caseInfoTitle').textContent = 'Что выпадает · ' + tierKey;
+      $('caseInfoList').innerHTML = list + `<div class="row"><div class="row-ico">❄️</div><div class="row-info"><div class="row-name">Пусто</div><div class="row-sub">${(miss/total*100).toFixed(1)}%</div></div><div class="row-right">0<small>TON</small></div></div>`;
+      $('caseInfo').style.display = 'block';
+    }
+    document.querySelectorAll('.case-tile').forEach(tile => {
+      tile.onclick = () => {
+        const tier = tile.dataset.case;
+        showCaseInfo(tier);
+        const spinBtn = document.querySelector(`.spin-btn[data-cost="${tier}"]`);
+        if (spinBtn) spinBtn.scrollIntoView({behavior:'smooth', block:'center'});
+      };
+    });
 
     /* рулетка */
     const track = $('track');
@@ -1116,7 +1097,6 @@
     }
     renderPrizeList(); buildTrack(60);
 
-    /* лидеры */
     function renderLeaders(){
       const root = $('leadersList'); root.innerHTML = '';
       const demo = [
@@ -1137,7 +1117,6 @@
     }
     renderLeaders();
 
-    /* вывод */
     $('convertPoints').onclick = () => {
       if (points < 500) { toast('Нужно минимум 500 очков'); return; }
       const starsGained = Math.floor(points / 500);
@@ -1157,7 +1136,6 @@
       sfx.click(); toast('soon');
     };
 
-    /* донаты */
     $('donateBtn').onclick = () => {
       const tg = window.Telegram && Telegram.WebApp;
       const invoiceLink = 'https://t.me/$invoice_placeholder';
@@ -1179,7 +1157,6 @@
       sfx.click();
     };
 
-    /* переключатели */
     $('sw1').onclick = () => { $('sw1').classList.toggle('on'); sfx.click(); };
     const swSound = $('swSound');
     if (!soundOn) swSound.classList.remove('on');
@@ -1190,7 +1167,6 @@
       if (soundOn) sfx.coin();
     };
 
-    /* аватарки */
     const avatarGrid = $('avatarGrid');
     avatarGrid.addEventListener('click', e => {
       const item = e.target.closest('.av-item');
