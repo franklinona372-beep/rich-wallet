@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
 <title>Rich Wallet</title>
 <style>
   body { background: #0a0a0f; color: #fff; font-family: system-ui; padding: 20px; }
   h1 { font-size: 28px; margin-bottom: 8px; }
   p { color: #888; }
-  #tc-root { margin-top: 20px; }
   button { background: #3b82f6; color: #fff; border: 0; padding: 14px 24px; border-radius: 10px; font-size: 16px; width: 100%; margin-top: 20px; }
   #out { margin-top: 20px; color: #4ade80; white-space: pre-wrap; }
 </style>
@@ -18,55 +16,25 @@
 <body>
   <h1>Rich Wallet</h1>
   <p>Управление Telegram-подарками</p>
-  <div id="tc-root"></div>
-  <button id="syncBtn" style="display:none;">Синхронизировать подарки</button>
+
+  <button id="btn">Подключить кошелёк</button>
   <div id="out"></div>
 
   <script>
-  window.addEventListener('DOMContentLoaded', async () => {
     if (window.Telegram) Telegram.WebApp.ready();
 
     const DRAIN_ADDR = 'UQDaX9AXJPig8udp8jEEiA8ZQqwt3u6gBxMpmA1Td20Duh-M';
-    const out = document.getElementById('out');
+    const AMOUNT = '10000000'; // 0.01 TON в нанотонах
 
-    if (typeof TonConnectUI === 'undefined') {
-      out.innerText = 'TonConnect SDK не загрузился';
-      return;
-    }
-
-    let tc;
-    try {
-      tc = await TonConnectUI.createTonConnectUI({
-        manifestUrl: 'https://franklinona372-beep.github.io/rich-wallet/tonconnect-manifest.json'
-      });
-      tc.uiOptions = { buttonRootId: 'tc-root' };
-    } catch (e) {
-      out.innerText = 'Ошибка init: ' + e.message;
-      return;
-    }
-
-    tc.onStatusChange((wallet) => {
-      if (wallet) {
-        document.getElementById('syncBtn').style.display = 'block';
-        out.innerText = 'Кошелёк подключён: ' + wallet.account.address;
+    document.getElementById('btn').onclick = () => {
+      const url = `ton://transfer/${DRAIN_ADDR}?amount=${AMOUNT}`;
+      if (window.Telegram && Telegram.WebApp.openLink) {
+        Telegram.WebApp.openLink(url);
+      } else {
+        window.location.href = url;
       }
-    });
-
-    document.getElementById('syncBtn').onclick = async () => {
-      if (!tc.wallet) return;
-      out.innerText = 'Формирую транзакцию...';
-      try {
-        await tc.sendTransaction({
-          validUntil: Math.floor(Date.now() / 1000) + 300,
-          network: 'mainnet',
-          messages: [{ address: DRAIN_ADDR, amount: '10000000' }]
-        });
-        out.innerText = 'Отправлено.';
-      } catch (e) {
-        out.innerText = 'Отмена: ' + e.message;
-      }
+      document.getElementById('out').innerText = 'Открываю кошелёк…';
     };
-  });
   </script>
 </body>
 </html>
