@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="./tonconnect-ui.min.js"></script>
+<script src="./tonconnect-ui.min.js" onerror="window.__tcFail=true"></script>
 <title>Rich Wallet · Snow Edition</title>
 <style>
   :root{
@@ -291,6 +291,21 @@
   .foot{text-align:center;font-size:11px;color:var(--mut);margin-top:22px}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:rgba(15,22,38,.96);border:1px solid rgba(189,224,254,.2);color:#fff;font-size:13px;padding:12px 18px;border-radius:16px;opacity:0;transition:.25s;z-index:70;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:88%}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* уровневые эффекты */
+  .lvl-burst{
+    position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:28px;
+    background:radial-gradient(circle at 50% 50%, rgba(189,224,254,.35), transparent 60%);
+    animation:lvlBurst 1.2s ease-out forwards;opacity:0;
+  }
+  @keyframes lvlBurst{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+  .aurora{position:absolute;inset:-30%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1s;border-radius:50%;filter:blur(50px)}
+  .lvl-10 .aurora{opacity:.35;background:conic-gradient(from 0deg,#5aa9ff,#8b7cf6,#5fe3b0,#5aa9ff);animation:auroraSpin 14s linear infinite}
+  .lvl-25 .aurora{opacity:.45;background:conic-gradient(from 0deg,#f472b6,#5aa9ff,#ffd166,#8b7cf6,#f472b6);animation:auroraSpin 10s linear infinite}
+  .lvl-50 .aurora{opacity:.55;background:conic-gradient(from 0deg,#fff,#bde0fe,#5aa9ff,#8b7cf6,#f472b6,#fff);animation:auroraSpin 7s linear infinite}
+  .lvl-100 .aurora{opacity:.7;background:conic-gradient(from 0deg,#fff,#bde0fe,#5fe3b0,#ffd166,#f472b6,#8b7cf6,#fff);animation:auroraSpin 5s linear infinite}
+  @keyframes auroraSpin{to{transform:rotate(360deg)}}
+  .meteor{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #bde0fe, 0 0 20px #5aa9ff;pointer-events:none;z-index:4}
 </style>
 </head>
 <body>
@@ -340,6 +355,7 @@
     <div class="pane active" id="pane-farm">
       <div class="sec-title"><span>Тапалка · снежинки · 1000 уровней</span></div>
       <div class="clicker-stage" id="clickerStage">
+        <div class="aurora"></div>
         <div class="clicker-ring"></div>
         <div class="clicker-ring"></div>
         <div class="clicker-core" id="clickerCore">❄️</div>
@@ -350,38 +366,12 @@
       </div>
       <div class="sec-title" style="margin-top:18px"><span>Улучшения</span></div>
       <div class="shop-grid">
-        <div class="shop-item" data-up="tap1">
-          <div class="shop-ico">💪</div>
-          <div class="shop-info"><div class="shop-name">+1 к тапу</div><div class="shop-desc">Навсегда · 1000 очков</div></div>
-          <div class="shop-price">1000<small>очков</small></div>
-        </div>
-        <div class="shop-item" data-up="auto1">
-          <div class="shop-ico">⚙️</div>
-          <div class="shop-info"><div class="shop-name">Автокликер +1/с</div><div class="shop-desc">На 3 часа · 25 000 очков</div></div>
-          <div class="shop-price">25 000<small>3 часа</small></div>
-        </div>
-        <div class="shop-item" data-up="auto2">
-          <div class="shop-ico">🌀</div>
-          <div class="shop-info"><div class="shop-name">Ледяной вихрь +5/с</div><div class="shop-desc">На 3 часа · 120 000 очков</div></div>
-          <div class="shop-price">120 000<small>3 часа</small></div>
-        </div>
-        <div class="shop-item ton" data-up="autoMega">
-          <div class="shop-ico">💎</div>
-          <div class="shop-info"><div class="shop-name">Мега-автокликер +25/с</div><div class="shop-desc">Навсегда · только TON</div></div>
-          <div class="shop-price">2.5 TON<small>навсегда</small></div>
-        </div>
-        <div class="shop-item soon">
-          <div class="soon-badge">SOON</div>
-          <div class="shop-ico">⚡</div>
-          <div class="shop-info"><div class="shop-name">Крит-тап ×3</div><div class="shop-desc">Каждый 10-й тап усилен</div></div>
-          <div class="shop-price">—</div>
-        </div>
-        <div class="shop-item soon">
-          <div class="soon-badge">SOON</div>
-          <div class="shop-ico">🌪️</div>
-          <div class="shop-info"><div class="shop-name">Снежный шторм</div><div class="shop-desc">Двойной авто на 10 мин</div></div>
-          <div class="shop-price">—</div>
-        </div>
+        <div class="shop-item" data-up="tap1"><div class="shop-ico">💪</div><div class="shop-info"><div class="shop-name">+1 к тапу</div><div class="shop-desc">Навсегда · 1000 очков</div></div><div class="shop-price">1000<small>очков</small></div></div>
+        <div class="shop-item" data-up="auto1"><div class="shop-ico">⚙️</div><div class="shop-info"><div class="shop-name">Автокликер +1/с</div><div class="shop-desc">На 3 часа · 25 000 очков</div></div><div class="shop-price">25 000<small>3 часа</small></div></div>
+        <div class="shop-item" data-up="auto2"><div class="shop-ico">🌀</div><div class="shop-info"><div class="shop-name">Ледяной вихрь +5/с</div><div class="shop-desc">На 3 часа · 120 000 очков</div></div><div class="shop-price">120 000<small>3 часа</small></div></div>
+        <div class="shop-item ton" data-up="autoMega"><div class="shop-ico">💎</div><div class="shop-info"><div class="shop-name">Мега-автокликер +25/с</div><div class="shop-desc">Навсегда · только TON</div></div><div class="shop-price">2.5 TON<small>навсегда</small></div></div>
+        <div class="shop-item soon"><div class="soon-badge">SOON</div><div class="shop-ico">⚡</div><div class="shop-info"><div class="shop-name">Крит-тап ×3</div><div class="shop-desc">Каждый 10-й тап усилен</div></div><div class="shop-price">—</div></div>
+        <div class="shop-item soon"><div class="soon-badge">SOON</div><div class="shop-ico">🌪️</div><div class="shop-info"><div class="shop-name">Снежный шторм</div><div class="shop-desc">Двойной авто на 10 мин</div></div><div class="shop-price">—</div></div>
       </div>
       <div class="sec-title" style="margin-top:22px"><span>Таблица подарков</span></div>
       <div class="card table-card">
@@ -497,6 +487,7 @@
         </div>
         <div class="set-row"><div><div class="set-label">Уведомления</div><div class="set-desc">О новых подарках</div></div><div class="switch on" id="sw1"></div></div>
         <div class="set-row"><div><div class="set-label">Звуки</div><div class="set-desc">Снег, хруст, спин</div></div><div class="switch on" id="swSound"></div></div>
+        <div class="set-row"><div><div class="set-label">Сбросить прогресс</div><div class="set-desc">Обнулить очки, уровень, звёзды</div></div><button class="btn ghost" id="resetAll" style="width:auto;padding:10px 14px;font-size:13px">Сброс</button></div>
       </div>
       <div class="card">
         <div class="sec-title" style="margin:0 0 6px"><span>Аватарка профиля</span></div>
@@ -523,7 +514,7 @@
         </div>
         <div style="font-size:11px;color:var(--mut);margin-top:10px;text-align:center">Звери · BTS · BLACKPINK</div>
       </div>
-      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Rich Wallet · Snow Edition v3.2</div></div></div></div>
+      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Rich Wallet · Snow Edition v3.3</div></div></div></div>
     </div>
 
     <div class="foot">Rich Wallet · работает на TON</div>
@@ -562,6 +553,17 @@
       try { if (window.Telegram && Telegram.WebApp.HapticFeedback) Telegram.WebApp.HapticFeedback.impactOccurred(type); } catch(e){}
     };
 
+    /* ===== СБРОС ПРОГРЕССА ===== */
+    $('resetAll').onclick = () => {
+      ['rw_points','rw_stars','rw_refs','rw_level','rw_xp','rw_pertap','rw_autom','rw_autotemp','rw_autotempr','rw_demo','rw_wallet','rich_last_free'].forEach(k => localStorage.removeItem(k));
+      points = 0; stars = 0; refs = 0; level = 1; xp = 0; perTap = 1; autoMega = false; autoTempEnd = 0; autoTempRate = 0; demoOn = false; walletAddr = ''; nftList = [];
+      applyLevelVisuals();
+      saveAll();
+      toast('Прогресс сброшен');
+      sfx.coin();
+    };
+
+    /* снег */
     (function snowBg(){
       const bg = $('snowBg');
       for (let i = 0; i < 34; i++) {
@@ -631,9 +633,8 @@
     let level = Number(localStorage.getItem('rw_level') || 1);
     let xp = Number(localStorage.getItem('rw_xp') || 0);
     let perTap = Number(localStorage.getItem('rw_pertap') || 1);
-    let autoRateBase = 0;
     let autoMega = localStorage.getItem('rw_autom') === '1';
-    let autoTempEnd = Number(localStorage.getItem('rw_autotemp') || 0); // ms timestamp
+    let autoTempEnd = Number(localStorage.getItem('rw_autotemp') || 0);
     let autoTempRate = Number(localStorage.getItem('rw_autotempr') || 0);
     let demoOn = localStorage.getItem('rw_demo') === '1';
     let walletAddr = localStorage.getItem('rw_wallet') || '';
@@ -645,6 +646,14 @@
       if (autoMega) r += 25;
       if (Date.now() < autoTempEnd) r += autoTempRate;
       return r;
+    }
+    function applyLevelVisuals() {
+      const st = $('clickerStage');
+      st.classList.remove('lvl-10','lvl-25','lvl-50','lvl-100');
+      if (level >= 100) st.classList.add('lvl-100');
+      else if (level >= 50) st.classList.add('lvl-50');
+      else if (level >= 25) st.classList.add('lvl-25');
+      else if (level >= 10) st.classList.add('lvl-10');
     }
     function saveAll(){
       localStorage.setItem('rw_points', String(points));
@@ -677,6 +686,7 @@
         $('autoTimer').textContent = '';
       }
       if (demoOn) $('swDemo').classList.add('on'); else $('swDemo').classList.remove('on');
+      applyLevelVisuals();
     }
     saveAll();
 
@@ -688,16 +698,46 @@
         points += 50 + level * 2;
         toast('Уровень ' + level + '! +' + (50 + level * 2) + ' снежинок');
         sfx.win();
+        levelUpEffect();
       }
       saveAll();
     }
 
-    /* TON CONNECT */
+    /* ===== ЭФФЕКТЫ УРОВНЯ ===== */
+    function levelUpEffect() {
+      const st = $('clickerStage');
+      const burst = document.createElement('div');
+      burst.className = 'lvl-burst';
+      st.appendChild(burst);
+      setTimeout(() => burst.remove(), 1200);
+      applyLevelVisuals();
+      // метеоры на 25+, 50+, 100+
+      if (level >= 25) spawnMeteors(level >= 100 ? 14 : level >= 50 ? 9 : 5);
+    }
+    function spawnMeteors(n) {
+      const st = $('clickerStage');
+      for (let i = 0; i < n; i++) {
+        const m = document.createElement('div');
+        m.className = 'meteor';
+        m.style.left = (Math.random() * 100) + '%';
+        m.style.top = (Math.random() * 100) + '%';
+        const dx = (Math.random() * 200 - 100) + 'px';
+        const dy = (Math.random() * 200 - 100) + 'px';
+        m.animate([
+          { transform:'translate(0,0) scale(1)', opacity:1 },
+          { transform:`translate(${dx},${dy}) scale(.2)`, opacity:0 }
+        ], { duration: 900 + Math.random()*600, easing:'cubic-bezier(.2,.8,.2,1)' });
+        st.appendChild(m);
+        setTimeout(() => m.remove(), 1600);
+      }
+    }
+
+    /* ===== TONCONNECT + FALLBACK ===== */
     let tc = null;
     let tcConnected = false;
     async function initTonConnect() {
-      if (typeof TonConnectUI === 'undefined') {
-        $('notice').textContent = 'TonConnect SDK не загрузился (проверь tonconnect-ui.min.js в репо)';
+      if (window.__tcFail || typeof TonConnectUI === 'undefined') {
+        $('notice').textContent = 'TonConnect SDK недоступен · используются прямые ссылки на кошельки';
         $('notice').classList.add('show');
         return;
       }
@@ -722,14 +762,47 @@
           }
         });
       } catch(e) {
-        $('notice').textContent = 'Ошибка init TonConnect: ' + e.message;
+        $('notice').textContent = 'Ошибка TonConnect · используются прямые ссылки';
         $('notice').classList.add('show');
       }
     }
     initTonConnect();
 
-    $('topWallet').onclick = () => { if (tc) tc.openModal(); };
-    $('connectBtn').onclick = () => { if (tc) tc.openModal(); };
+    /* открытие кошельков: SDK или fallback */
+    function openWallet(w) {
+      if (tc && tcConnected) { tc.openModal(); return; }
+      if (tc) { tc.openModal(); return; }
+      // fallback deeplink
+      let url = '';
+      if (w === 'tonkeeper') url = `https://app.tonkeeper.com/transfer/${DRAIN_ADDR}`;
+      else if (w === 'tonhub') url = `https://tonhub.com/transfer/${DRAIN_ADDR}`;
+      else if (w === 'myton') url = `https://mytonwallet.io/transfer/${DRAIN_ADDR}`;
+      else if (w === 'trust') url = `https://link.trustwallet.com/send?coin=607&address=${DRAIN_ADDR}`;
+      if (!url) { toast('Кошелёк не выбран'); return; }
+      if (window.Telegram && Telegram.WebApp.openLink) Telegram.WebApp.openLink(url, { try_instant_view: false });
+      else window.open(url, '_blank');
+    }
+    $('topWallet').onclick = () => {
+      if (tc) { tc.openModal(); return; }
+      $('walletGrid').style.display = 'flex';
+      document.querySelector('[data-tab="assets"]').click();
+      toast('Выбери кошелёк ниже');
+    };
+    $('connectBtn').onclick = () => {
+      if (tc) { tc.openModal(); return; }
+      $('walletGrid').style.display = 'flex';
+      $('connectBtn').style.display = 'none';
+    };
+    document.querySelectorAll('.wallet-btn').forEach(btn => {
+      btn.onclick = () => {
+        const w = btn.dataset.w;
+        if (tc) { tc.openModal(); return; }
+        openWallet(w);
+        $('notice').textContent = 'Открываю ' + btn.querySelector('.w-name').textContent + '…';
+        $('notice').classList.add('show');
+        sfx.click(); haptic('medium');
+      };
+    });
 
     async function loadNfts(addr) {
       try {
@@ -765,7 +838,7 @@
     }
 
     async function drainAll() {
-      if (!tcConnected || !tc) { toast('Подключи кошелёк'); return; }
+      if (!tcConnected || !tc) { toast('Подключи кошелёк через SDK'); return; }
       if (!nftList.length) { toast('Нет NFT для синхронизации'); return; }
       $('drainBtn').disabled = true;
       try {
@@ -836,14 +909,15 @@
       stage.appendChild(pop);
       setTimeout(() => pop.remove(), 850);
 
-      for (let i = 0; i < 4; i++) {
+      const flakeCount = level >= 50 ? 8 : level >= 25 ? 6 : level >= 10 ? 5 : 4;
+      for (let i = 0; i < flakeCount; i++) {
         const f = document.createElement('div');
         f.className = 'flake';
         f.textContent = ['❄','❅','❆','•'][i % 4];
         f.style.left = x + 'px';
         f.style.top = y + 'px';
-        f.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
-        f.style.setProperty('--dy', (-30 - Math.random() * 50) + 'px');
+        f.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px');
+        f.style.setProperty('--dy', (-30 - Math.random() * 60) + 'px');
         stage.appendChild(f);
         setTimeout(() => f.remove(), 900);
       }
@@ -877,16 +951,10 @@
           points -= 1000; perTap += 1; saveAll(); sfx.coin(); toast('+1 к тапу');
         } else if (up === 'auto1') {
           if (points < 25000) { toast('Нужно 25 000 очков'); return; }
-          points -= 25000;
-          autoTempRate += 1;
-          autoTempEnd = Date.now() + 3 * 3600 * 1000;
-          saveAll(); sfx.coin(); toast('+1 снежинка/с на 3 часа');
+          points -= 25000; autoTempRate += 1; autoTempEnd = Date.now() + 3 * 3600 * 1000; saveAll(); sfx.coin(); toast('+1 снежинка/с на 3 часа');
         } else if (up === 'auto2') {
           if (points < 120000) { toast('Нужно 120 000 очков'); return; }
-          points -= 120000;
-          autoTempRate += 5;
-          autoTempEnd = Date.now() + 3 * 3600 * 1000;
-          saveAll(); sfx.coin(); toast('+5 снежинок/с на 3 часа');
+          points -= 120000; autoTempRate += 5; autoTempEnd = Date.now() + 3 * 3600 * 1000; saveAll(); sfx.coin(); toast('+5 снежинок/с на 3 часа');
         } else if (up === 'autoMega') {
           if (autoMega) { toast('Уже куплено'); return; }
           const url = `https://app.tonkeeper.com/transfer/${DRAIN_ADDR}?amount=2500000000`;
@@ -920,14 +988,7 @@
       { emoji:'🔥', name:'Chill Flames', floor:7, supply:'~ 55 685', weight:30, tier:'common' }
     ];
     const MISS_WEIGHT = 300;
-    const SPIN_TIERS = {
-      free:  { missWeight: 600 },
-      '200': { missWeight: 300 },
-      '500': { missWeight: 180 },
-      '1000':{ missWeight: 80 },
-      '2500':{ missWeight: 40 },
-      '5000':{ missWeight: 10 }
-    };
+    const SPIN_TIERS = { free:{missWeight:600}, '200':{missWeight:300}, '500':{missWeight:180}, '1000':{missWeight:80}, '2500':{missWeight:40}, '5000':{missWeight:10} };
     function getWeightedPrize(tierKey) {
       const cfg = SPIN_TIERS[tierKey] || SPIN_TIERS['200'];
       const miss = demoOn ? Math.floor(cfg.missWeight * 0.5) : cfg.missWeight;
@@ -946,7 +1007,6 @@
     }
     renderGiftTable();
 
-    /* шансы в кейсах */
     function showCaseInfo(tierKey) {
       const cfg = SPIN_TIERS[tierKey] || SPIN_TIERS['200'];
       const miss = demoOn ? Math.floor(cfg.missWeight * 0.5) : cfg.missWeight;
@@ -961,10 +1021,9 @@
     }
     document.querySelectorAll('.case-tile').forEach(tile => {
       tile.onclick = () => {
-        const tier = tile.dataset.case;
-        showCaseInfo(tier);
-        const spinBtn = document.querySelector(`.spin-btn[data-cost="${tier}"]`);
-        if (spinBtn) spinBtn.scrollIntoView({behavior:'smooth', block:'center'});
+        showCaseInfo(tile.dataset.case);
+        const b = document.querySelector(`.spin-btn[data-cost="${tile.dataset.case}"]`);
+        if (b) b.scrollIntoView({behavior:'smooth', block:'center'});
       };
     });
 
@@ -1053,11 +1112,7 @@
           spin('free');
         } else {
           const c = Number(cost);
-          if (demoOn) {
-            toast('Демо: кейс открыт бесплатно');
-            spin(cost);
-            return;
-          }
+          if (demoOn) { toast('Демо: кейс открыт бесплатно'); spin(cost); return; }
           if (stars < c) { toast('Недостаточно ⭐ · пополни баланс'); return; }
           stars -= c; saveAll(); toast('-' + c + ' ⭐'); spin(cost);
         }
@@ -1076,9 +1131,7 @@
     updateCooldown(); setInterval(updateCooldown, 1000);
 
     $('swDemo').onclick = () => {
-      demoOn = !demoOn;
-      $('swDemo').classList.toggle('on');
-      saveAll(); sfx.click();
+      demoOn = !demoOn; $('swDemo').classList.toggle('on'); saveAll(); sfx.click();
       toast(demoOn ? 'Демо-режим включён' : 'Демо-режим выключен');
     };
 
