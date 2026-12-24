@@ -1,0 +1,2 @@
+hanma, [25 дек. 2026 в 2:27 AM]
+https://unpkg.com/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js
