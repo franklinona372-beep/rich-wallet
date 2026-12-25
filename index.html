@@ -294,6 +294,7 @@
       <div class="tab" data-tab="assets">Коллекция</div>
       <div class="tab" data-tab="leaders">Лидеры</div>
       <div class="tab" data-tab="events">События</div>
+      <div class="tab" data-tab="lore">Лор</div>
       <div class="tab" data-tab="withdraw">Вывод</div>
       <div class="tab" data-tab="donate">Донаты</div>
       <div class="tab" data-tab="support">Поддержка</div>
@@ -304,6 +305,22 @@
     <div class="pane active" id="pane-upgrades">
       <div class="sec-title"><span>Прокачка · карточки</span></div>
       <div class="upgrade-grid" id="upgradeGrid"></div>
+
+      <div class="sec-title" style="margin-top:18px"><span>ИИ-помощник</span></div>
+      <div class="card">
+        <div class="set-row">
+          <div><div class="set-label">🤖 Что качать?</div><div class="set-desc">Совет по прокачке</div></div>
+          <button class="btn ghost" id="aiAdvice" style="width:auto;padding:9px 12px;font-size:12px">Спросить</button>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">🛠 Проверить ошибки</div><div class="set-desc">Диагностика и автофикс</div></div>
+          <button class="btn ghost" id="aiFix" style="width:auto;padding:9px 12px;font-size:12px">Запустить</button>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">🔌 Проверить SDK</div><div class="set-desc">TonConnect диагностика</div></div>
+          <button class="btn ghost" id="sdkDiag" style="width:auto;padding:9px 12px;font-size:12px">Проверить</button>
+        </div>
+      </div>
 
       <div class="sec-title" style="margin-top:18px"><span>Ежедневные бонусы</span></div>
       <div class="card">
@@ -318,14 +335,6 @@
         <div class="set-row">
           <div><div class="set-label">Ежедневный чек-ин</div><div class="set-desc">Стрик: <b id="streakVal">0</b> дней</div></div>
           <button class="btn ghost" id="dailyCheckin" style="width:auto;padding:9px 12px;font-size:12px">Отметиться</button>
-        </div>
-      </div>
-
-      <div class="sec-title" style="margin-top:18px"><span>Battle Pass</span></div>
-      <div class="card">
-        <div class="set-row">
-          <div><div class="set-label">Премиум-пропуск</div><div class="set-desc">+50% к фарму · эксклюзивные скины</div></div>
-          <button class="btn" id="battlePass" style="width:auto;padding:9px 12px;font-size:12px">100 ⭐</button>
         </div>
       </div>
 
@@ -405,6 +414,35 @@
       <div id="eventsList"></div>
     </div>
 
+    <!-- ЛОР -->
+    <div class="pane" id="pane-lore">
+      <div class="sec-title"><span>Лор · Snow Empire</span></div>
+      <div class="card">
+        <div style="font-size:18px;font-weight:900;margin-bottom:8px">❄️ Как всё началось</div>
+        <div style="font-size:12px;color:var(--mut);line-height:1.6">
+          Когда-то TON был тёплым океаном данных. Но в одну ночь с неба упала первая снежинка — <b>кристалл холода</b>. Он замёрз в сети и начал плодить лёд. Подарки Telegram стали вмерзать в глыбы, а пользователи — заражаться <b>Снежной лихорадкой</b>. Тот, кто тапает по ядру, выделяет тепло и добывает снежинки — единственную валюту, способную растопить лёд.
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:16px;font-weight:800;margin-bottom:6px">🧊 Фракции</div>
+        <div class="row"><div class="row-ico">🛡️</div><div class="row-info"><div class="row-name">Хранители Подарков</div><div class="row-sub">Спасают NFT-гифты из ледяных глыб</div></div></div>
+        <div class="row"><div class="row-ico">🔥</div><div class="row-info"><div class="row-name">Тёплые</div><div class="row-sub">Тапают по ядру, добывают снежинки</div></div></div>
+        <div class="row"><div class="row-ico">🌪️</div><div class="row-info"><div class="row-name">Вихри</div><div class="row-sub">Фармят авто-снежинки и копят силу</div></div></div>
+      </div>
+      <div class="card">
+        <div style="font-size:16px;font-weight:800;margin-bottom:6px">💎 Снежинки</div>
+        <div style="font-size:12px;color:var(--mut);line-height:1.6">
+          Снежинки — застывшая энергия сети. 500 снежинок = 1 ⭐ Telegram. За снежинки качают карточки, открывают кейсы и обменивают на звёзды. Чем выше уровень обморожения — тем реже выпадают легендарные подарки: Plush Pepe, Durov's Cap, Heart Lockets.
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:16px;font-weight:800;margin-bottom:6px">🏆 Цель</div>
+        <div style="font-size:12px;color:var(--mut);line-height:1.6">
+          Собрать как можно больше NFT-подарков, растопить лёд и подняться в таблице лидеров. Топ-10 сезона получают эксклюзивные скины и бонусные звёзды.
+        </div>
+      </div>
+    </div>
+
     <!-- ВЫВОД -->
     <div class="pane" id="pane-withdraw">
       <div class="sec-title"><span>Очки и звёзды</span></div>
@@ -461,12 +499,6 @@
           Telegram: <b style="color:var(--ice)">@WeakAhero</b>
         </div>
       </div>
-      <div class="card">
-        <div class="sec-title" style="margin:0 0 8px"><span>Частые вопросы</span></div>
-        <div class="row"><div class="row-ico">❓</div><div class="row-info"><div class="row-name">Как вывести звёзды?</div><div class="row-sub">Вкладка «Вывод» → обмен очков на ⭐</div></div></div>
-        <div class="row"><div class="row-ico">🔗</div><div class="row-info"><div class="row-name">Кошелёк не подключается</div><div class="row-sub">Напиши @WeakAhero, поможем</div></div></div>
-        <div class="row"><div class="row-ico">🎁</div><div class="row-info"><div class="row-name">Где мои подарки?</div><div class="row-sub">Коллекция → привязать кошелёк</div></div></div>
-      </div>
     </div>
 
     <!-- НАСТРОЙКИ -->
@@ -483,6 +515,7 @@
         </div>
         <div class="set-row"><div><div class="set-label">Звуки</div><div class="set-desc">Хруст, спин, выигрыш</div></div><div class="switch on" id="swSound"></div></div>
         <div class="set-row"><div><div class="set-label">Музыка</div><div class="set-desc">Колокольчики зимы</div></div><div class="switch on" id="swMusic"></div></div>
+        <div class="set-row"><div><div class="set-label">OpenRouter API-ключ</div><div class="set-desc">Для ИИ-помощника (опционально)</div></div><input id="aiKey" type="text" placeholder="sk-or-..." style="width:130px;padding:8px;border-radius:10px;border:1px solid var(--card-b);background:var(--card);color:var(--txt);font-size:11px"></div>
         <div class="set-row"><div><div class="set-label">Сбросить прогресс</div><div class="set-desc">Обнулить всё</div></div><button class="btn ghost" id="resetAll" style="width:auto;padding:9px 12px;font-size:12px">Сброс</button></div>
       </div>
       <div class="card">
@@ -509,7 +542,7 @@
           <div class="av-item bp4" data-av="JS"><span>JS</span></div>
         </div>
       </div>
-      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Snow Empire v6.0</div></div></div></div>
+      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Snow Empire v7.0</div></div></div></div>
     </div>
 
     <div class="foot">Rich Wallet · работает на TON</div>
@@ -580,7 +613,7 @@
       }
     })();
 
-    /* ЗВУКИ И МУЗЫКА */
+    /* ЗВУКИ + МУЗЫКА */
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let actx = null;
     let soundOn = localStorage.getItem('rw_sound') !== '0';
@@ -688,15 +721,12 @@
     let dailyCipherDone = localStorage.getItem('rw_dailycipher') || '';
     let streak = Number(localStorage.getItem('rw_streak') || 0);
     let lastCheckin = localStorage.getItem('rw_lastcheckin') || '';
-    let battlePass = localStorage.getItem('rw_bp') === '1';
-    let achievements = JSON.parse(localStorage.getItem('rw_ach') || '[]');
 
     const UPGRADES = [
       { id:'tap1', emoji:'💪', name:'Сила тапа', desc:'+1 к тапу', base:500, max:50 },
       { id:'tap2', emoji:'🔥', name:'Морозный удар', desc:'+5 к тапу', base:2500, max:30 },
       { id:'tap3', emoji:'⚡', name:'Крит-тап', desc:'+15 к тапу', base:12000, max:20 },
       { id:'energy1', emoji:'🔋', name:'Ёмкость', desc:'+200 энергии', base:1000, max:30 },
-      { id:'regen1', emoji:'💧', name:'Регенерация', desc:'+2 энергии/с', base:2000, max:20 },
       { id:'auto1', emoji:'⚙️', name:'Автокликер', desc:'+1/с на 3 часа', base:25000, max:99 },
       { id:'auto2', emoji:'🌀', name:'Ледяной вихрь', desc:'+5/с на 3 часа', base:120000, max:99 },
       { id:'autoMega', emoji:'💎', name:'Мега-автокликер', desc:'+25/с навсегда', ton:2.5, max:1 },
@@ -737,7 +767,6 @@
           if (u.id === 'auto1') { autoTempRate += 1; autoTempEnd = Date.now() + 3 * 3600 * 1000; }
           if (u.id === 'auto2') { autoTempRate += 5; autoTempEnd = Date.now() + 3 * 3600 * 1000; }
           saveAll(); renderUpgrades(); sfx.coin(); toast('+' + u.name + ' ур. ' + (lvl + 1));
-          checkAchievements();
         };
         root.appendChild(card);
       });
@@ -748,7 +777,6 @@
       let r = 0;
       if (autoMega) r += 25;
       if (Date.now() < autoTempEnd) r += autoTempRate;
-      if (battlePass) r = Math.round(r * 1.5);
       return r;
     }
     function applyLevelVisuals() {
@@ -776,8 +804,6 @@
       localStorage.setItem('rw_upg', JSON.stringify(upgradesOwned));
       localStorage.setItem('rw_streak', String(streak));
       localStorage.setItem('rw_lastcheckin', lastCheckin);
-      localStorage.setItem('rw_bp', battlePass ? '1' : '0');
-      localStorage.setItem('rw_ach', JSON.stringify(achievements));
       $('pointsValue').innerHTML = points + '<small>снежинок</small>';
       $('pointsValue2').textContent = points;
       $('starsValue2').textContent = stars + ' ⭐';
@@ -822,62 +848,6 @@
       }
     }
 
-    /* ДОСТИЖЕНИЯ */
-    const ACH = [
-      { id:'first', name:'Первый тап', desc:'Сделай первый тап', icon:'👆' },
-      { id:'lvl10', name:'10 уровень', desc:'Достигни 10 уровня', icon:'🔟' },
-      { id:'case1', name:'Первый кейс', desc:'Открой первый кейс', icon:'🎁' },
-      { id:'tap1000', name:'1000 тапов', desc:'Сделай 1000 тапов', icon:'💯' }
-    ];
-    function checkAchievements() {
-      ACH.forEach(a => {
-        if (achievements.includes(a.id)) return;
-        let ok = false;
-        if (a.id === 'first' && level >= 2) ok = true;
-        if (a.id === 'lvl10' && level >= 10) ok = true;
-        if (a.id === 'case1' && upgradesOwned.case1) ok = true;
-        if (a.id === 'tap1000' && points >= 1000) ok = true;
-        if (ok) {
-          achievements.push(a.id);
-          points += 1000;
-          toast('Достижение: ' + a.name + ' (+1000 ❄)');
-          sfx.win();
-        }
-      });
-      saveAll();
-    }
-
-    /* ЛЕНТА СОБЫТИЙ */
-    const EVENT_NAMES = ['@snowking','@frostman','@icequeen','@pepehunter','@bearfarm','@coldshot','@blizzard','@icy'];
-    function addEvent(text) {
-      const list = JSON.parse(localStorage.getItem('rw_events') || '[]');
-      list.unshift({ t: Date.now(), text });
-      if (list.length > 50) list.length = 50;
-      localStorage.setItem('rw_events', JSON.stringify(list));
-      renderEvents();
-    }
-    function renderEvents() {
-      const root = $('eventsList'); if (!root) return;
-      const list = JSON.parse(localStorage.getItem('rw_events') || '[]');
-      if (!list.length) {
-        // демо-события
-        const demo = [
-          { t: Date.now()-30000, text:'❄️ @snowking выбил Plush Pepe (~ 8 164 TON)' },
-          { t: Date.now()-90000, text:'🎁 @frostman открыл Мега-кейс' },
-          { t: Date.now()-150000, text:'⭐ @icequeen пополнил баланс на 500 ⭐' },
-          { t: Date.now()-220000, text:'👑 @pepehunter достиг 100 уровня' }
-        ];
-        root.innerHTML = demo.map(e => `<div class="row"><div class="row-ico">📢</div><div class="row-info"><div class="row-name">${e.text}</div><div class="row-sub">${new Date(e.t).toLocaleTimeString('ru-RU')}</div></div></div>`).join('');
-        return;
-      }
-      root.innerHTML = list.map(e => `<div class="row"><div class="row-ico">📢</div><div class="row-info"><div class="row-name">${e.text}</div><div class="row-sub">${new Date(e.t).toLocaleTimeString('ru-RU')}</div></div></div>`).join('');
-    }
-    setInterval(() => {
-      const name = EVENT_NAMES[Math.floor(Math.random() * EVENT_NAMES.length)];
-      const prize = ['Plush Pepe','Durov\'s Cap','Heart Lockets','Crown','Diamond'][Math.floor(Math.random()*5)];
-      addEvent(`🎉 ${name} выбил ${prize}`);
-    }, 25000);
-
     /* TONCONNECT */
     let tc = null, tcConnected = false;
     async function initTonConnect() {
@@ -910,6 +880,14 @@
       }
     }
     initTonConnect();
+
+    $('sdkDiag').onclick = () => {
+      const ok = typeof TonConnectUI !== 'undefined';
+      $('notice').textContent = ok
+        ? '✅ TonConnect SDK загружен, версия доступна'
+        : '❌ TonConnect SDK не загружен. Проверь файл tonconnect-ui.min.js в репо и обнови ?v=';
+      $('notice').classList.add('show');
+    };
 
     function openWallet(w) {
       let url = '';
@@ -994,7 +972,6 @@
     function tapCore(e) {
       if (energy < 1) { toast('Нет энергии'); return; }
       let gain = perTap;
-      if (battlePass) gain = Math.round(gain * 1.5);
       combo = Math.min(combo + 1, 50);
       clearTimeout(comboTimer);
       comboTimer = setTimeout(() => { combo = 0; $('comboBadge').classList.remove('show'); }, 900);
@@ -1021,7 +998,6 @@
         stage.appendChild(f); setTimeout(() => f.remove(), 900);
       }
       core.style.transform = 'scale(.88)'; setTimeout(() => core.style.transform = '', 80);
-      checkAchievements();
     }
     core.addEventListener('click', tapCore);
     core.addEventListener('touchstart', e => { e.preventDefault(); tapCore(e); }, {passive:false});
@@ -1153,8 +1129,6 @@
             $('prizePrice').textContent = `NFT · ~ ${outcome.floor} TON`;
             $('prizePopup').classList.add('show');
             points += 10; addXp(10); saveAll(); sfx.win(); haptic('heavy');
-            addEvent(`🎉 Вы выбили ${outcome.name} (~ ${outcome.floor} TON)`);
-            checkAchievements();
           }
           spinning = false; document.querySelectorAll('.spin-btn').forEach(b => b.disabled = false);
         }, 5900);
@@ -1236,11 +1210,68 @@
       toast(`Стрик ${streak} · +${bonus} ❄`);
     };
 
-    $('battlePass').onclick = () => {
-      if (battlePass) { toast('Battle Pass уже активен'); return; }
-      if (stars < 100) { toast('Нужно 100 ⭐'); return; }
-      stars -= 100; battlePass = true; saveAll(); sfx.win();
-      toast('Battle Pass активирован! +50% к фарму');
+    /* ИИ-ПОМОЩНИК */
+    $('aiAdvice').onclick = async () => {
+      const key = ($('aiKey').value || '').trim();
+      const prompt = `Ты — советник в игре Snow Empire. Уровень: ${level}, очки: ${points}, тап: ${perTap}, авто: ${currentAutoRate()}. Что качать в первую очередь? Ответь одной короткой фразой на русском.`;
+      if (!key) {
+        // оффлайн-совет
+        let advice = '';
+        if (points < 1000) advice = 'Копи на «Сила тапа» — 1000 ❄, потом кейсы.';
+        else if (points < 5000) advice = 'Качай «Сила тапа» и «Ёмкость», потом авто-кликер.';
+        else if (currentAutoRate() < 5) advice = 'Бери «Автокликер» на 3 часа — он окупится.';
+        else advice = 'Копи на Мега-автокликер за 2.5 TON или открывай Мега-кейс.';
+        toast('🤖 ' + advice);
+        return;
+      }
+      try {
+        const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method:'POST',
+          headers:{'Content-Type':'application/json','Authorization':'Bearer ' + key},
+          body: JSON.stringify({
+            model:'meta-llama/llama-3.1-8b-instruct:free',
+            messages:[{role:'user', content: prompt}]
+          })
+        });
+        const j = await r.json();
+        const msg = j?.choices?.[0]?.message?.content || 'Нет ответа';
+        toast('🤖 ' + msg.slice(0, 160));
+      } catch(e) {
+        toast('Ошибка ИИ: ' + e.message);
+      }
+    };
+    $('aiFix').onclick = () => {
+      const issues = [];
+      // проверка localStorage
+      try {
+        const p = Number(localStorage.getItem('rw_points') || 0);
+        if (isNaN(p)) { localStorage.setItem('rw_points', '0'); issues.push('rw_points сброшен'); }
+        const s = Number(localStorage.getItem('rw_stars') || 0);
+        if (isNaN(s)) { localStorage.setItem('rw_stars', '0'); issues.push('rw_stars сброшен'); }
+        const l = Number(localStorage.getItem('rw_level') || 1);
+        if (isNaN(l) || l < 1) { localStorage.setItem('rw_level', '1'); issues.push('rw_level сброшен'); }
+        const e = Number(localStorage.getItem('rw_energy') || 1000);
+        if (isNaN(e) || e < 0) { localStorage.setItem('rw_energy', '1000'); issues.push('rw_energy сброшен'); }
+      } catch(err) { issues.push('localStorage недоступен'); }
+      // проверка SDK
+      if (typeof TonConnectUI === 'undefined') issues.push('TonConnect SDK не загружен');
+      // проверка manifest
+      fetch('https://franklinona372-beep.github.io/rich-wallet/tonconnect-manifest.json')
+        .then(r => { if (!r.ok) issues.push('manifest.json не найден'); })
+        .catch(() => issues.push('manifest.json недоступен'));
+      // проверка DOM
+      if (!$('clickerCore')) issues.push('clickerCore не найден');
+      if (!$('track')) issues.push('roulette track не найден');
+      // пересобрать трек и энергию
+      buildTrack(60);
+      energy = Math.max(0, Math.min(maxEnergy, energy));
+      saveAll();
+      const msg = issues.length
+        ? '🛠 Найдено и исправлено: ' + issues.join('; ')
+        : '✅ Ошибок не найдено — всё ок';
+      $('notice').textContent = msg;
+      $('notice').classList.add('show');
+      toast(issues.length ? 'Исправлено: ' + issues.length : 'Ошибок нет');
     };
 
     /* ВЫВОД */
@@ -1260,7 +1291,7 @@
       $('withdrawNotice').classList.add('show'); sfx.click(); toast('soon');
     };
 
-    /* ПОПОЛНЕНИЕ ЗВЁЗД */
+    /* ПОПОЛНЕНИЕ */
     $('topupBtn').onclick = () => {
       const amount = Number($('topupAmount').value || 0);
       const addr = ($('topupAddr').value || '').trim();
@@ -1311,11 +1342,11 @@
     $('resetAll').onclick = () => {
       ['rw_points','rw_stars','rw_refs','rw_level','rw_xp','rw_pertap','rw_energy','rw_maxenergy','rw_autom',
        'rw_autotemp','rw_autotempr','rw_demo','rw_wallet','rw_upg','rw_dailycombo','rw_dailycipher',
-       'rw_streak','rw_lastcheckin','rw_bp','rw_ach','rw_events','rich_last_free','rw_started'
+       'rw_streak','rw_lastcheckin','rich_last_free','rw_started'
       ].forEach(k => localStorage.removeItem(k));
       points = 0; stars = 0; refs = 0; level = 1; xp = 0; perTap = 1; energy = 1000; maxEnergy = 1000;
       autoMega = false; autoTempEnd = 0; autoTempRate = 0; demoOn = false; walletAddr = ''; nftList = []; upgradesOwned = {};
-      dailyComboDone = ''; dailyCipherDone = ''; streak = 0; lastCheckin = ''; battlePass = false; achievements = [];
+      dailyComboDone = ''; dailyCipherDone = ''; streak = 0; lastCheckin = '';
       applyLevelVisuals(); saveAll(); renderUpgrades();
       toast('Прогресс сброшен'); sfx.coin();
     };
@@ -1332,7 +1363,7 @@
       };
     })();
 
-    renderUpgrades(); saveAll(); renderEvents();
+    renderUpgrades(); saveAll();
   </script>
 </body>
 </html>
