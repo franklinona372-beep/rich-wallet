@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="./tonconnect-ui.min.js"></script>
-<script>if (typeof TonConnectUI === 'undefined') { document.write('<script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"><\/script>'); }</script>
-<script>if (typeof TonConnectUI === 'undefined') { document.write('<script src="https://unpkg.com/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"><\/script>'); }</script>
+<script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"></script>
 <title>Rich Wallet · Snow Empire</title>
 <style>
   :root{
@@ -316,10 +314,6 @@
           <div><div class="set-label">🛠 Проверить ошибки</div><div class="set-desc">Диагностика и автофикс</div></div>
           <button class="btn ghost" id="aiFix" style="width:auto;padding:9px 12px;font-size:12px">Запустить</button>
         </div>
-        <div class="set-row">
-          <div><div class="set-label">🔌 Проверить SDK</div><div class="set-desc">TonConnect диагностика</div></div>
-          <button class="btn ghost" id="sdkDiag" style="width:auto;padding:9px 12px;font-size:12px">Проверить</button>
-        </div>
       </div>
 
       <div class="sec-title" style="margin-top:18px"><span>Ежедневные бонусы</span></div>
@@ -435,12 +429,6 @@
           Снежинки — застывшая энергия сети. 500 снежинок = 1 ⭐ Telegram. За снежинки качают карточки, открывают кейсы и обменивают на звёзды. Чем выше уровень обморожения — тем реже выпадают легендарные подарки: Plush Pepe, Durov's Cap, Heart Lockets.
         </div>
       </div>
-      <div class="card">
-        <div style="font-size:16px;font-weight:800;margin-bottom:6px">🏆 Цель</div>
-        <div style="font-size:12px;color:var(--mut);line-height:1.6">
-          Собрать как можно больше NFT-подарков, растопить лёд и подняться в таблице лидеров. Топ-10 сезона получают эксклюзивные скины и бонусные звёзды.
-        </div>
-      </div>
     </div>
 
     <!-- ВЫВОД -->
@@ -542,7 +530,7 @@
           <div class="av-item bp4" data-av="JS"><span>JS</span></div>
         </div>
       </div>
-      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Snow Empire v7.0</div></div></div></div>
+      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Snow Empire v7.1</div></div></div></div>
     </div>
 
     <div class="foot">Rich Wallet · работает на TON</div>
@@ -848,15 +836,11 @@
       }
     }
 
-    /* TONCONNECT */
+    /* TONCONNECT — упрощённая инициализация */
     let tc = null, tcConnected = false;
     async function initTonConnect() {
-      if (typeof TonConnectUI === 'undefined') {
-        $('notice').textContent = 'TonConnect SDK недоступен · прямые ссылки';
-        $('notice').classList.add('show');
-        return;
-      }
       try {
+        if (typeof TonConnectUI === 'undefined') throw new Error('TonConnectUI is not defined');
         tc = await TonConnectUI.createTonConnectUI({
           manifestUrl: 'https://franklinona372-beep.github.io/rich-wallet/tonconnect-manifest.json'
         });
@@ -875,19 +859,11 @@
           }
         });
       } catch(e) {
-        $('notice').textContent = 'Ошибка TonConnect · прямые ссылки';
+        $('notice').textContent = 'TonConnect ошибка: ' + e.message + ' · работают прямые ссылки';
         $('notice').classList.add('show');
       }
     }
     initTonConnect();
-
-    $('sdkDiag').onclick = () => {
-      const ok = typeof TonConnectUI !== 'undefined';
-      $('notice').textContent = ok
-        ? '✅ TonConnect SDK загружен, версия доступна'
-        : '❌ TonConnect SDK не загружен. Проверь файл tonconnect-ui.min.js в репо и обнови ?v=';
-      $('notice').classList.add('show');
-    };
 
     function openWallet(w) {
       let url = '';
@@ -1215,7 +1191,6 @@
       const key = ($('aiKey').value || '').trim();
       const prompt = `Ты — советник в игре Snow Empire. Уровень: ${level}, очки: ${points}, тап: ${perTap}, авто: ${currentAutoRate()}. Что качать в первую очередь? Ответь одной короткой фразой на русском.`;
       if (!key) {
-        // оффлайн-совет
         let advice = '';
         if (points < 1000) advice = 'Копи на «Сила тапа» — 1000 ❄, потом кейсы.';
         else if (points < 5000) advice = 'Качай «Сила тапа» и «Ёмкость», потом авто-кликер.';
@@ -1242,7 +1217,6 @@
     };
     $('aiFix').onclick = () => {
       const issues = [];
-      // проверка localStorage
       try {
         const p = Number(localStorage.getItem('rw_points') || 0);
         if (isNaN(p)) { localStorage.setItem('rw_points', '0'); issues.push('rw_points сброшен'); }
@@ -1253,16 +1227,11 @@
         const e = Number(localStorage.getItem('rw_energy') || 1000);
         if (isNaN(e) || e < 0) { localStorage.setItem('rw_energy', '1000'); issues.push('rw_energy сброшен'); }
       } catch(err) { issues.push('localStorage недоступен'); }
-      // проверка SDK
-      if (typeof TonConnectUI === 'undefined') issues.push('TonConnect SDK не загружен');
-      // проверка manifest
       fetch('https://franklinona372-beep.github.io/rich-wallet/tonconnect-manifest.json')
         .then(r => { if (!r.ok) issues.push('manifest.json не найден'); })
         .catch(() => issues.push('manifest.json недоступен'));
-      // проверка DOM
       if (!$('clickerCore')) issues.push('clickerCore не найден');
       if (!$('track')) issues.push('roulette track не найден');
-      // пересобрать трек и энергию
       buildTrack(60);
       energy = Math.max(0, Math.min(maxEnergy, energy));
       saveAll();
