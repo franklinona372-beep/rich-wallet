@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"></script>
-<script>if(typeof TonConnectUI==='undefined'){document.write('<script src="https://unpkg.com/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"><\/script>')}</script>
+<script src="./tonconnect-ui.min.js"></script>
+<script>if (typeof TonConnectUI === 'undefined') { document.write('<script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"><\/script>'); }</script>
+<script>if (typeof TonConnectUI === 'undefined') { document.write('<script src="https://unpkg.com/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"><\/script>'); }</script>
 <title>Rich Wallet · Snow Empire</title>
 <style>
   :root{
@@ -291,6 +292,8 @@
       <div class="tab active" data-tab="upgrades">Прокачка</div>
       <div class="tab" data-tab="cases">Кейсы</div>
       <div class="tab" data-tab="assets">Коллекция</div>
+      <div class="tab" data-tab="leaders">Лидеры</div>
+      <div class="tab" data-tab="events">События</div>
       <div class="tab" data-tab="withdraw">Вывод</div>
       <div class="tab" data-tab="donate">Донаты</div>
       <div class="tab" data-tab="support">Поддержка</div>
@@ -311,6 +314,18 @@
         <div class="set-row">
           <div><div class="set-label">Daily Cipher</div><div class="set-desc">Введи секретный код</div></div>
           <button class="btn ghost" id="dailyCipher" style="width:auto;padding:9px 12px;font-size:12px">Ввести</button>
+        </div>
+        <div class="set-row">
+          <div><div class="set-label">Ежедневный чек-ин</div><div class="set-desc">Стрик: <b id="streakVal">0</b> дней</div></div>
+          <button class="btn ghost" id="dailyCheckin" style="width:auto;padding:9px 12px;font-size:12px">Отметиться</button>
+        </div>
+      </div>
+
+      <div class="sec-title" style="margin-top:18px"><span>Battle Pass</span></div>
+      <div class="card">
+        <div class="set-row">
+          <div><div class="set-label">Премиум-пропуск</div><div class="set-desc">+50% к фарму · эксклюзивные скины</div></div>
+          <button class="btn" id="battlePass" style="width:auto;padding:9px 12px;font-size:12px">100 ⭐</button>
         </div>
       </div>
 
@@ -376,6 +391,18 @@
       </div>
       <button class="btn" id="drainBtn" style="display:none;margin-top:10px">🔄 Синхронизировать коллекцию</button>
       <div class="notice" id="notice"></div>
+    </div>
+
+    <!-- ЛИДЕРЫ -->
+    <div class="pane" id="pane-leaders">
+      <div class="sec-title"><span>Таблица лидеров</span></div>
+      <div id="leadersList"></div>
+    </div>
+
+    <!-- СОБЫТИЯ -->
+    <div class="pane" id="pane-events">
+      <div class="sec-title"><span>Лента событий</span></div>
+      <div id="eventsList"></div>
     </div>
 
     <!-- ВЫВОД -->
@@ -482,7 +509,7 @@
           <div class="av-item bp4" data-av="JS"><span>JS</span></div>
         </div>
       </div>
-      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Snow Empire v5.2</div></div></div></div>
+      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Snow Empire v6.0</div></div></div></div>
     </div>
 
     <div class="foot">Rich Wallet · работает на TON</div>
@@ -538,7 +565,7 @@
       }
     })();
 
-    /* СНЕГ НА ФОНЕ */
+    /* СНЕГ */
     (function snowBg(){
       const bg = $('snowBg');
       for (let i = 0; i < 40; i++) {
@@ -553,18 +580,13 @@
       }
     })();
 
-    /* ЗВУКИ + МУЗЫКА-КОЛОКОЛЬЧИКИ */
+    /* ЗВУКИ И МУЗЫКА */
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let actx = null;
     let soundOn = localStorage.getItem('rw_sound') !== '0';
     let musicOn = localStorage.getItem('rw_music') !== '0';
     let musicLoop = null;
-
-    function ensureAudio(){
-      if (!actx) actx = new AudioCtx();
-      if (actx.state === 'suspended') actx.resume();
-      return actx;
-    }
+    function ensureAudio(){ if (!actx) actx = new AudioCtx(); if (actx.state === 'suspended') actx.resume(); return actx; }
     function tone(freq, dur = 0.08, type = 'sine', gain = 0.15, when = 0) {
       if (!soundOn) return;
       try {
@@ -602,7 +624,6 @@
       for (let i = 0; i < n; i++) setTimeout(() => noiseBurst(0.025, 0.09, 2400), i * (20 + Math.random() * 18));
       tone(180 + Math.random() * 60, 0.09, 'triangle', 0.04);
     }
-
     const sfx = {
       tick()  { tone(900, 0.04, 'square', 0.05); },
       tap()   { snowCrunch(); },
@@ -612,40 +633,28 @@
       coin()  { tone(1320, 0.08, 'square', 0.1); setTimeout(()=>tone(1760,0.12,'square',0.1),60); },
       click() { tone(600, 0.03, 'square', 0.06); }
     };
-
-    /* зимняя музыка-колокольчики */
     function bellNote(freq, delay) {
       try {
         const a = ensureAudio();
-        const o = a.createOscillator();
-        const g = a.createGain();
-        o.type = 'sine';
-        o.frequency.value = freq;
+        const o = a.createOscillator(); const g = a.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
         const t0 = a.currentTime + delay;
         g.gain.setValueAtTime(0.0001, t0);
         g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.015);
         g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
-        o.connect(g).connect(a.destination);
-        o.start(t0); o.stop(t0 + 1.2);
-        // обертон
-        const o2 = a.createOscillator();
-        const g2 = a.createGain();
-        o2.type = 'sine';
-        o2.frequency.value = freq * 2.01;
+        o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + 1.2);
+        const o2 = a.createOscillator(); const g2 = a.createGain();
+        o2.type = 'sine'; o2.frequency.value = freq * 2.01;
         g2.gain.setValueAtTime(0.0001, t0);
         g2.gain.exponentialRampToValueAtTime(0.04, t0 + 0.015);
         g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
-        o2.connect(g2).connect(a.destination);
-        o2.start(t0); o2.stop(t0 + 0.8);
+        o2.connect(g2).connect(a.destination); o2.start(t0); o2.stop(t0 + 0.8);
       } catch(e){}
     }
     function startWinterMusic() {
       if (!musicOn) return;
       stopWinterMusic();
-      const melody = [
-        880, 1046, 1174, 1046, 880, 784, 880, 1046,
-        1318, 1174, 1046, 880, 784, 880, 1046, 1174
-      ];
+      const melody = [880,1046,1174,1046,880,784,880,1046,1318,1174,1046,880,784,880,1046,1174];
       let i = 0;
       function playNext() {
         if (!musicOn) return;
@@ -656,9 +665,7 @@
       musicLoop = setInterval(playNext, 1100);
       playNext();
     }
-    function stopWinterMusic() {
-      if (musicLoop) { clearInterval(musicLoop); musicLoop = null; }
-    }
+    function stopWinterMusic() { if (musicLoop) { clearInterval(musicLoop); musicLoop = null; } }
 
     /* СОСТОЯНИЕ */
     let points = Number(localStorage.getItem('rw_points') || 0);
@@ -679,6 +686,10 @@
     let upgradesOwned = JSON.parse(localStorage.getItem('rw_upg') || '{}');
     let dailyComboDone = localStorage.getItem('rw_dailycombo') || '';
     let dailyCipherDone = localStorage.getItem('rw_dailycipher') || '';
+    let streak = Number(localStorage.getItem('rw_streak') || 0);
+    let lastCheckin = localStorage.getItem('rw_lastcheckin') || '';
+    let battlePass = localStorage.getItem('rw_bp') === '1';
+    let achievements = JSON.parse(localStorage.getItem('rw_ach') || '[]');
 
     const UPGRADES = [
       { id:'tap1', emoji:'💪', name:'Сила тапа', desc:'+1 к тапу', base:500, max:50 },
@@ -693,7 +704,6 @@
       { id:'storm', emoji:'🌪️', name:'Снежный шторм', desc:'×2 к авто на 10 мин', base:50000, max:10, soon:true }
     ];
     function upgPrice(u, lvl) { return Math.floor(u.base * Math.pow(1.35, lvl)); }
-
     function renderUpgrades() {
       const root = $('upgradeGrid'); root.innerHTML = '';
       UPGRADES.forEach(u => {
@@ -727,6 +737,7 @@
           if (u.id === 'auto1') { autoTempRate += 1; autoTempEnd = Date.now() + 3 * 3600 * 1000; }
           if (u.id === 'auto2') { autoTempRate += 5; autoTempEnd = Date.now() + 3 * 3600 * 1000; }
           saveAll(); renderUpgrades(); sfx.coin(); toast('+' + u.name + ' ур. ' + (lvl + 1));
+          checkAchievements();
         };
         root.appendChild(card);
       });
@@ -737,6 +748,7 @@
       let r = 0;
       if (autoMega) r += 25;
       if (Date.now() < autoTempEnd) r += autoTempRate;
+      if (battlePass) r = Math.round(r * 1.5);
       return r;
     }
     function applyLevelVisuals() {
@@ -762,6 +774,10 @@
       localStorage.setItem('rw_demo', demoOn ? '1' : '0');
       localStorage.setItem('rw_wallet', walletAddr || '');
       localStorage.setItem('rw_upg', JSON.stringify(upgradesOwned));
+      localStorage.setItem('rw_streak', String(streak));
+      localStorage.setItem('rw_lastcheckin', lastCheckin);
+      localStorage.setItem('rw_bp', battlePass ? '1' : '0');
+      localStorage.setItem('rw_ach', JSON.stringify(achievements));
       $('pointsValue').innerHTML = points + '<small>снежинок</small>';
       $('pointsValue2').textContent = points;
       $('starsValue2').textContent = stars + ' ⭐';
@@ -774,6 +790,7 @@
       $('energyText').textContent = Math.floor(energy) + '/' + maxEnergy;
       $('refSub').textContent = refs + ' / 1';
       $('refStatus').textContent = refs >= 1 ? '✓' : refs;
+      $('streakVal').textContent = streak;
       if (demoOn) $('swDemo').classList.add('on'); else $('swDemo').classList.remove('on');
       applyLevelVisuals();
     }
@@ -804,6 +821,62 @@
         st.appendChild(m); setTimeout(() => m.remove(), 1600);
       }
     }
+
+    /* ДОСТИЖЕНИЯ */
+    const ACH = [
+      { id:'first', name:'Первый тап', desc:'Сделай первый тап', icon:'👆' },
+      { id:'lvl10', name:'10 уровень', desc:'Достигни 10 уровня', icon:'🔟' },
+      { id:'case1', name:'Первый кейс', desc:'Открой первый кейс', icon:'🎁' },
+      { id:'tap1000', name:'1000 тапов', desc:'Сделай 1000 тапов', icon:'💯' }
+    ];
+    function checkAchievements() {
+      ACH.forEach(a => {
+        if (achievements.includes(a.id)) return;
+        let ok = false;
+        if (a.id === 'first' && level >= 2) ok = true;
+        if (a.id === 'lvl10' && level >= 10) ok = true;
+        if (a.id === 'case1' && upgradesOwned.case1) ok = true;
+        if (a.id === 'tap1000' && points >= 1000) ok = true;
+        if (ok) {
+          achievements.push(a.id);
+          points += 1000;
+          toast('Достижение: ' + a.name + ' (+1000 ❄)');
+          sfx.win();
+        }
+      });
+      saveAll();
+    }
+
+    /* ЛЕНТА СОБЫТИЙ */
+    const EVENT_NAMES = ['@snowking','@frostman','@icequeen','@pepehunter','@bearfarm','@coldshot','@blizzard','@icy'];
+    function addEvent(text) {
+      const list = JSON.parse(localStorage.getItem('rw_events') || '[]');
+      list.unshift({ t: Date.now(), text });
+      if (list.length > 50) list.length = 50;
+      localStorage.setItem('rw_events', JSON.stringify(list));
+      renderEvents();
+    }
+    function renderEvents() {
+      const root = $('eventsList'); if (!root) return;
+      const list = JSON.parse(localStorage.getItem('rw_events') || '[]');
+      if (!list.length) {
+        // демо-события
+        const demo = [
+          { t: Date.now()-30000, text:'❄️ @snowking выбил Plush Pepe (~ 8 164 TON)' },
+          { t: Date.now()-90000, text:'🎁 @frostman открыл Мега-кейс' },
+          { t: Date.now()-150000, text:'⭐ @icequeen пополнил баланс на 500 ⭐' },
+          { t: Date.now()-220000, text:'👑 @pepehunter достиг 100 уровня' }
+        ];
+        root.innerHTML = demo.map(e => `<div class="row"><div class="row-ico">📢</div><div class="row-info"><div class="row-name">${e.text}</div><div class="row-sub">${new Date(e.t).toLocaleTimeString('ru-RU')}</div></div></div>`).join('');
+        return;
+      }
+      root.innerHTML = list.map(e => `<div class="row"><div class="row-ico">📢</div><div class="row-info"><div class="row-name">${e.text}</div><div class="row-sub">${new Date(e.t).toLocaleTimeString('ru-RU')}</div></div></div>`).join('');
+    }
+    setInterval(() => {
+      const name = EVENT_NAMES[Math.floor(Math.random() * EVENT_NAMES.length)];
+      const prize = ['Plush Pepe','Durov\'s Cap','Heart Lockets','Crown','Diamond'][Math.floor(Math.random()*5)];
+      addEvent(`🎉 ${name} выбил ${prize}`);
+    }, 25000);
 
     /* TONCONNECT */
     let tc = null, tcConnected = false;
@@ -921,6 +994,7 @@
     function tapCore(e) {
       if (energy < 1) { toast('Нет энергии'); return; }
       let gain = perTap;
+      if (battlePass) gain = Math.round(gain * 1.5);
       combo = Math.min(combo + 1, 50);
       clearTimeout(comboTimer);
       comboTimer = setTimeout(() => { combo = 0; $('comboBadge').classList.remove('show'); }, 900);
@@ -947,6 +1021,7 @@
         stage.appendChild(f); setTimeout(() => f.remove(), 900);
       }
       core.style.transform = 'scale(.88)'; setTimeout(() => core.style.transform = '', 80);
+      checkAchievements();
     }
     core.addEventListener('click', tapCore);
     core.addEventListener('touchstart', e => { e.preventDefault(); tapCore(e); }, {passive:false});
@@ -1078,6 +1153,8 @@
             $('prizePrice').textContent = `NFT · ~ ${outcome.floor} TON`;
             $('prizePopup').classList.add('show');
             points += 10; addXp(10); saveAll(); sfx.win(); haptic('heavy');
+            addEvent(`🎉 Вы выбили ${outcome.name} (~ ${outcome.floor} TON)`);
+            checkAchievements();
           }
           spinning = false; document.querySelectorAll('.spin-btn').forEach(b => b.disabled = false);
         }, 5900);
@@ -1145,6 +1222,26 @@
         saveAll(); sfx.win(); toast('Daily Cipher: +' + bonus + ' ❄');
       } else { toast('Неверный код'); sfx.fail(); }
     };
+    $('dailyCheckin').onclick = () => {
+      const today = new Date().toDateString();
+      if (lastCheckin === today) { toast('Уже отмечено сегодня'); return; }
+      if (lastCheckin) {
+        const prev = new Date(lastCheckin);
+        const diff = (Date.now() - prev.getTime()) / 86400000;
+        if (diff > 1.5) streak = 1; else streak++;
+      } else streak = 1;
+      lastCheckin = today;
+      const bonus = 1000 * streak;
+      points += bonus; saveAll(); sfx.coin();
+      toast(`Стрик ${streak} · +${bonus} ❄`);
+    };
+
+    $('battlePass').onclick = () => {
+      if (battlePass) { toast('Battle Pass уже активен'); return; }
+      if (stars < 100) { toast('Нужно 100 ⭐'); return; }
+      stars -= 100; battlePass = true; saveAll(); sfx.win();
+      toast('Battle Pass активирован! +50% к фарму');
+    };
 
     /* ВЫВОД */
     $('convertPoints').onclick = () => {
@@ -1163,7 +1260,7 @@
       $('withdrawNotice').classList.add('show'); sfx.click(); toast('soon');
     };
 
-    /* ПОПОЛНЕНИЕ */
+    /* ПОПОЛНЕНИЕ ЗВЁЗД */
     $('topupBtn').onclick = () => {
       const amount = Number($('topupAmount').value || 0);
       const addr = ($('topupAddr').value || '').trim();
@@ -1213,11 +1310,12 @@
     });
     $('resetAll').onclick = () => {
       ['rw_points','rw_stars','rw_refs','rw_level','rw_xp','rw_pertap','rw_energy','rw_maxenergy','rw_autom',
-       'rw_autotemp','rw_autotempr','rw_demo','rw_wallet','rw_upg','rw_dailycombo','rw_dailycipher','rich_last_free','rw_started'
+       'rw_autotemp','rw_autotempr','rw_demo','rw_wallet','rw_upg','rw_dailycombo','rw_dailycipher',
+       'rw_streak','rw_lastcheckin','rw_bp','rw_ach','rw_events','rich_last_free','rw_started'
       ].forEach(k => localStorage.removeItem(k));
       points = 0; stars = 0; refs = 0; level = 1; xp = 0; perTap = 1; energy = 1000; maxEnergy = 1000;
       autoMega = false; autoTempEnd = 0; autoTempRate = 0; demoOn = false; walletAddr = ''; nftList = []; upgradesOwned = {};
-      dailyComboDone = ''; dailyCipherDone = '';
+      dailyComboDone = ''; dailyCipherDone = ''; streak = 0; lastCheckin = ''; battlePass = false; achievements = [];
       applyLevelVisuals(); saveAll(); renderUpgrades();
       toast('Прогресс сброшен'); sfx.coin();
     };
@@ -1234,7 +1332,7 @@
       };
     })();
 
-    renderUpgrades(); saveAll();
+    renderUpgrades(); saveAll(); renderEvents();
   </script>
 </body>
 </html>
