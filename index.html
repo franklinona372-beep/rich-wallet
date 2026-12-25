@@ -12,23 +12,23 @@
     --card:rgba(255,255,255,.045); --card-b:rgba(189,224,254,.16);
     --txt:#f0f8ff; --mut:#8fa8c8;
     --blue:#5aa9ff; --violet:#8b7cf6; --green:#5fe3b0; --pink:#f472b6; --gold:#ffd166; --ice:#bde0fe;
-    --hero1:rgba(90,169,255,.22); --hero2:rgba(139,124,246,.18); --hero3:rgba(189,224,254,.12);
-    --blob1:#3b82f6; --blob2:#8b5cf6; --blob3:#7dd3fc;
+    --hero1:rgba(90,169,255,.22); --hero2:rgba(255,209,102,.14); --hero3:rgba(189,224,254,.12);
+    --blob1:#3b82f6; --blob2:#fbbf24; --blob3:#7dd3fc;
     --frost:rgba(189,224,254,.5);
   }
   html[data-theme="light"]{
     --bg:#eaf4ff; --bg2:#dbeafe;
     --card:rgba(255,255,255,.75); --card-b:rgba(59,130,246,.15);
     --txt:#0b1a33; --mut:#5b7396;
-    --hero1:rgba(90,169,255,.18); --hero2:rgba(139,124,246,.14); --hero3:rgba(189,224,254,.2);
-    --blob1:#93c5fd; --blob2:#c4b5fd; --blob3:#7dd3fc;
+    --hero1:rgba(90,169,255,.18); --hero2:rgba(255,209,102,.16); --hero3:rgba(189,224,254,.2);
+    --blob1:#93c5fd; --blob2:#fde68a; --blob3:#7dd3fc;
     --frost:rgba(59,130,246,.35);
   }
   html[data-theme="anime"]{
     --bg:#0d0618; --card:rgba(255,255,255,.05); --card-b:rgba(255,150,230,.2);
     --txt:#fff0ff; --mut:#c8a8e8;
-    --hero1:rgba(255,105,180,.28); --hero2:rgba(138,43,226,.22); --hero3:rgba(0,255,255,.14);
-    --blob1:#ff69b4; --blob2:#8a2be2; --blob3:#00ffff;
+    --hero1:rgba(255,105,180,.28); --hero2:rgba(255,209,102,.18); --hero3:rgba(0,255,255,.14);
+    --blob1:#ff69b4; --blob2:#ffd166; --blob3:#00ffff;
     --frost:rgba(255,150,230,.5);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -44,7 +44,7 @@
     background-attachment:fixed;overflow-x:hidden;
     transition:background .4s, color .4s;
   }
-  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 0% 0%, rgba(189,224,254,.18), transparent 30%),radial-gradient(circle at 100% 100%, rgba(189,224,254,.14), transparent 35%);mix-blend-mode:screen}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 0% 0%, rgba(189,224,254,.18), transparent 30%),radial-gradient(circle at 100% 100%, rgba(255,209,102,.10), transparent 35%);mix-blend-mode:screen}
   .blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:0;transition:background .4s}
   .b1{width:260px;height:260px;background:var(--blob1);top:-80px;left:-60px;animation:float1 15s ease-in-out infinite}
   .b2{width:200px;height:200px;background:var(--blob2);top:28%;right:-70px;animation:float2 18s ease-in-out infinite}
@@ -55,18 +55,34 @@
   .snow-bg span{position:absolute;top:-10px;color:var(--ice);opacity:.6;animation:snowfall linear infinite;text-shadow:0 0 6px rgba(189,224,254,.7)}
   @keyframes snowfall{0%{transform:translateY(-10vh) translateX(0) rotate(0)}100%{transform:translateY(110vh) translateX(30px) rotate(360deg)}}
 
-  .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto}
+  .garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:2;pointer-events:none;overflow:hidden}
+  .garland span{position:absolute;top:0;font-size:18px;animation:bulb 2s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,209,102,.9))}
+  .garland span:nth-child(3n){animation-delay:.4s}
+  .garland span:nth-child(3n+1){animation-delay:.8s}
+  @keyframes bulb{0%,100%{opacity:.5;transform:translateY(0)}50%{opacity:1;transform:translateY(3px)}}
+
+  .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding-top:16px}
   header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
   .brand{display:flex;align-items:center;gap:12px}
-  .logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#5aa9ff,#8b7cf6 60%,#bde0fe);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 32px rgba(90,169,255,.5), inset 0 1px 0 rgba(255,255,255,.4);animation:logoPulse 3.2s ease-in-out infinite;position:relative;overflow:hidden}
-  .logo:after{content:"";position:absolute;inset:-40%;background:linear-gradient(120deg, transparent 40%, rgba(255,255,255,.5) 50%, transparent 60%);animation:shine 4s linear infinite}
+  .logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#5aa9ff,#8b7cf6 50%,#ffd166);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 32px rgba(90,169,255,.5), 0 0 24px rgba(255,209,102,.25), inset 0 1px 0 rgba(255,255,255,.4);animation:logoPulse 3.2s ease-in-out infinite;position:relative;overflow:hidden}
+  .logo:after{content:"";position:absolute;inset:-40%;background:linear-gradient(120deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%);animation:shine 4s linear infinite}
   @keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-  @keyframes logoPulse{0%,100%{box-shadow:0 8px 32px rgba(90,169,255,.5), inset 0 1px 0 rgba(255,255,255,.4)}50%{box-shadow:0 8px 48px rgba(139,124,246,.7), inset 0 1px 0 rgba(255,255,255,.4)}}
+  @keyframes logoPulse{0%,100%{box-shadow:0 8px 32px rgba(90,169,255,.5), 0 0 24px rgba(255,209,102,.25), inset 0 1px 0 rgba(255,255,255,.4)}50%{box-shadow:0 8px 48px rgba(139,124,246,.7), 0 0 36px rgba(255,209,102,.45), inset 0 1px 0 rgba(255,255,255,.4)}}
   .brand h1{font-size:19px;margin:0;letter-spacing:-.3px}
   .brand span{display:block;font-size:11px;color:var(--mut);margin-top:2px}
   .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.15), 0 4px 14px rgba(0,0,0,.3)}
 
-  .top-wallet{width:100%;margin-bottom:14px;padding:15px 16px;border-radius:18px;border:1px solid var(--card-b);background:linear-gradient(135deg,#5aa9ff,#7c6cf6);color:#fff;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 34px rgba(90,169,255,.45), inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s ease;position:relative;overflow:hidden}
+  .start-screen{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 30%, #122448 0%, #050a14 70%);padding:24px;transition:opacity .4s ease, visibility .4s ease}
+  .start-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+  .start-logo{font-size:88px;filter:drop-shadow(0 0 30px rgba(90,169,255,.8));animation:startPulse 2.4s ease-in-out infinite;margin-bottom:18px}
+  @keyframes startPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 30px rgba(90,169,255,.8))}50%{transform:scale(1.08);filter:drop-shadow(0 0 50px rgba(255,209,102,.9))}}
+  .start-title{font-size:32px;font-weight:900;letter-spacing:-1px;background:linear-gradient(180deg,#fff,#bde0fe 60%,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+  .start-sub{font-size:14px;color:var(--mut);margin-bottom:28px;max-width:280px;line-height:1.5}
+  .start-btn{width:220px;padding:18px;border-radius:22px;border:0;cursor:pointer;font-size:18px;font-weight:900;color:#fff;letter-spacing:.4px;background:linear-gradient(135deg,#5aa9ff,#8b7cf6 50%,#ffd166);box-shadow:0 12px 40px rgba(90,169,255,.55), 0 0 30px rgba(255,209,102,.3), inset 0 1px 0 rgba(255,255,255,.3);transition:transform .12s ease}
+  .start-btn:active{transform:scale(.96)}
+  .start-hint{font-size:12px;color:var(--mut);margin-top:14px}
+
+  .top-wallet{width:100%;margin-bottom:14px;padding:15px 16px;border-radius:18px;border:1px solid var(--card-b);background:linear-gradient(135deg,#5aa9ff,#7c6cf6 60%,#ffd166);color:#fff;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 34px rgba(90,169,255,.45), inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s ease;position:relative;overflow:hidden}
   .top-wallet:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%);animation:shine 3.5s linear infinite}
   .top-wallet:active{transform:scale(.97)}
   .top-wallet.connected{background:var(--card);color:var(--txt);box-shadow:none;border:1px solid var(--card-b)}
@@ -74,14 +90,14 @@
   .card{background:var(--card);border:1px solid var(--card-b);border-radius:24px;padding:18px;margin-bottom:14px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 40px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08);transition:background .4s, border .4s;position:relative;overflow:hidden}
   .card:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg, transparent, var(--frost), transparent);opacity:.6}
 
-  .frost-card{padding:24px;margin-bottom:16px;background:radial-gradient(circle at 85% 0%, rgba(255,255,255,.18), transparent 50%),linear-gradient(135deg, rgba(90,169,255,.22), rgba(189,224,254,.08) 55%, rgba(139,124,246,.16));border:1px solid rgba(189,224,254,.28);box-shadow:0 12px 44px rgba(59,130,246,.22), inset 0 1px 0 rgba(255,255,255,.14)}
+  .frost-card{padding:24px;margin-bottom:16px;background:radial-gradient(circle at 85% 0%, rgba(255,255,255,.18), transparent 50%),linear-gradient(135deg, rgba(90,169,255,.22), rgba(189,224,254,.08) 55%, rgba(255,209,102,.16));border:1px solid rgba(189,224,254,.28);box-shadow:0 12px 44px rgba(59,130,246,.22), 0 0 36px rgba(255,209,102,.12), inset 0 1px 0 rgba(255,255,255,.14)}
   .frost-title{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
-  .frost-value{font-size:42px;font-weight:900;letter-spacing:-1.8px;margin-top:6px;background:linear-gradient(180deg,#fff,#bde0fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .frost-value{font-size:42px;font-weight:900;letter-spacing:-1.8px;margin-top:6px;background:linear-gradient(180deg,#fff,#bde0fe 50%,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
   html[data-theme="light"] .frost-value{background:linear-gradient(180deg,#0b1a33,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
   .frost-value small{font-size:15px;font-weight:600;color:var(--mut);margin-left:6px;-webkit-text-fill-color:var(--mut)}
   .frost-sub{font-size:13px;color:var(--mut);margin-top:6px}
   .frost-bar{height:9px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
-  .frost-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5aa9ff,#bde0fe,#fff);transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(189,224,254,.6)}
+  .frost-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5aa9ff,#bde0fe,#ffd166,#fff);transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(255,209,102,.5)}
 
   .stats{display:flex;gap:10px;margin-bottom:14px}
   .stat{flex:1;background:var(--card);border:1px solid var(--card-b);border-radius:18px;padding:14px 12px;text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -91,7 +107,7 @@
   .tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--card-b);border-radius:18px;padding:4px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:0 0 auto;min-width:72px;text-align:center;padding:10px 8px;border-radius:14px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;transition:.2s}
-  .tab.active{background:linear-gradient(135deg,#5aa9ff,#7c6cf6);color:#fff;box-shadow:0 4px 16px rgba(90,169,255,.45)}
+  .tab.active{background:linear-gradient(135deg,#5aa9ff,#7c6cf6 60%,#ffd166);color:#fff;box-shadow:0 4px 16px rgba(90,169,255,.45)}
 
   .pane{display:none;animation:fadeIn .28s ease}
   .pane.active{display:block}
@@ -131,13 +147,12 @@
   .w-myton{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
   .w-trust{background:linear-gradient(135deg,#3375bb,#1e4a7a)}
 
-  /* кликер */
-  .clicker-stage{position:relative;height:270px;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 42%, rgba(90,169,255,.32), rgba(5,10,20,.65) 72%),linear-gradient(180deg, rgba(189,224,254,.08), rgba(0,0,0,.25));border:1px solid rgba(189,224,254,.25);display:flex;align-items:center;justify-content:center;margin-bottom:14px;user-select:none;box-shadow:inset 0 0 80px rgba(90,169,255,.18)}
+  .clicker-stage{position:relative;height:270px;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 42%, rgba(90,169,255,.32), rgba(5,10,20,.65) 72%),linear-gradient(180deg, rgba(189,224,254,.08), rgba(0,0,0,.25));border:1px solid rgba(189,224,254,.25);display:flex;align-items:center;justify-content:center;margin-bottom:14px;user-select:none;box-shadow:inset 0 0 80px rgba(90,169,255,.18), inset 0 0 40px rgba(255,209,102,.06)}
   .clicker-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, transparent 40%, rgba(189,224,254,.06) 70%, transparent 100%);pointer-events:none}
   .clicker-core{width:156px;height:156px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #ffffff, #bde0fe 30%, #5aa9ff 62%, #1e3a8a);box-shadow:0 0 50px rgba(90,169,255,.7), inset 0 0 40px rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:66px;cursor:pointer;position:relative;z-index:2;transition:transform .08s ease;animation:corePulse 2.6s ease-in-out infinite}
   .clicker-core:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.25);animation:ringRot 6s linear infinite}
   @keyframes ringRot{to{transform:rotate(360deg)}}
-  @keyframes corePulse{0%,100%{box-shadow:0 0 50px rgba(90,169,255,.7), inset 0 0 40px rgba(255,255,255,.45)}50%{box-shadow:0 0 70px rgba(139,124,246,.9), inset 0 0 50px rgba(255,255,255,.55)}}
+  @keyframes corePulse{0%,100%{box-shadow:0 0 50px rgba(90,169,255,.7), inset 0 0 40px rgba(255,255,255,.45)}50%{box-shadow:0 0 70px rgba(255,209,102,.85), inset 0 0 50px rgba(255,255,255,.55)}}
   .clicker-core:active{transform:scale(.9)}
   .clicker-ring{position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid rgba(189,224,254,.3);animation:ringPulse 3s ease-out infinite}
   .clicker-ring:nth-child(2){animation-delay:1.5s}
@@ -159,11 +174,10 @@
   .shop-desc{font-size:11px;color:var(--mut);margin-top:2px}
   .shop-price{font-size:13px;font-weight:900;color:var(--gold);text-align:right;white-space:nowrap}
   .shop-price small{display:block;font-size:10px;color:var(--mut);font-weight:600}
-  .shop-item.ton{background:linear-gradient(135deg, rgba(90,169,255,.16), rgba(139,124,246,.12));border-color:rgba(90,169,255,.35)}
+  .shop-item.ton{background:linear-gradient(135deg, rgba(90,169,255,.16), rgba(255,209,102,.12));border-color:rgba(255,209,102,.35)}
   .shop-item.ton .shop-price{color:var(--ice)}
   .soon-badge{position:absolute;top:10px;right:10px;font-size:9px;font-weight:800;padding:3px 7px;border-radius:999px;background:rgba(255,209,102,.18);color:var(--gold);border:1px solid rgba(255,209,102,.35);letter-spacing:.4px}
 
-  /* кейсы */
   .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
   .case-tile{position:relative;border-radius:22px;padding:16px 14px;cursor:pointer;background:linear-gradient(145deg,#1c2233,#121622);border:1px solid rgba(189,224,254,.12);box-shadow:0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);transition:transform .15s ease;overflow:hidden;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
   .case-tile:active{transform:scale(.96)}
@@ -172,7 +186,7 @@
   .ct-200:before{background:#5aa9ff}
   .ct-500:before{background:#8b7cf6}
   .ct-1000:before{background:#f472b6}
-  .ct-2500:before{background:#f59e0b}
+  .ct-2500:before{background:#ffd166}
   .ct-5000:before{background:#ef4444}
   .case-tile .ct-emoji{font-size:38px;line-height:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));animation:bob 3.2s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
@@ -214,13 +228,11 @@
 
   .cooldown{text-align:center;font-size:12px;color:var(--mut);margin-top:8px}
   .cooldown b{color:var(--green)}
-  .star-ico{display:inline-block;width:14px;height:14px;vertical-align:-2px}
-  .star-ico svg{width:14px;height:14px;display:block}
 
   .prize-popup{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:60;backdrop-filter:blur(10px)}
   .prize-popup.show{display:flex;animation:fadeIn .2s ease}
   .prize-card{background:var(--card);border:1px solid var(--card-b);border-radius:28px;padding:32px 24px;text-align:center;max-width:320px;width:86%;box-shadow:0 20px 60px rgba(0,0,0,.6);position:relative;overflow:hidden}
-  .prize-card:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg, transparent, rgba(255,209,102,.3), transparent 30%);animation:spinGlow 3s linear infinite;pointer-events:none}
+  .prize-card:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg, transparent, rgba(255,209,102,.35), transparent 30%);animation:spinGlow 3s linear infinite;pointer-events:none}
   @keyframes spinGlow{to{transform:rotate(360deg)}}
   .prize-card>*{position:relative;z-index:1}
   .prize-emoji{font-size:70px;margin-bottom:14px;animation:pop .5s ease}
@@ -281,7 +293,7 @@
   .av-item.bp3{background:linear-gradient(135deg,#fb7185,#9f1239)}
   .av-item.bp4{background:linear-gradient(135deg,#f9a8d4,#ec4899)}
 
-  .btn{width:100%;border:0;border-radius:18px;padding:17px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#5aa9ff,#7c6cf6 60%,#bde0fe);box-shadow:0 10px 34px rgba(90,169,255,.45), inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s ease;display:flex;align-items:center;justify-content:center;gap:10px}
+  .btn{width:100%;border:0;border-radius:18px;padding:17px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#5aa9ff,#7c6cf6 60%,#ffd166);box-shadow:0 10px 34px rgba(90,169,255,.45), 0 0 24px rgba(255,209,102,.25), inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s ease;display:flex;align-items:center;justify-content:center;gap:10px}
   .btn:active{transform:scale(.97)}
   .btn.ghost{background:var(--card);border:1px solid var(--card-b);box-shadow:none;font-weight:700;font-size:15px;color:var(--txt)}
 
@@ -292,27 +304,36 @@
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:rgba(15,22,38,.96);border:1px solid rgba(189,224,254,.2);color:#fff;font-size:13px;padding:12px 18px;border-radius:16px;opacity:0;transition:.25s;z-index:70;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:88%}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* уровневые эффекты */
-  .lvl-burst{
-    position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:28px;
-    background:radial-gradient(circle at 50% 50%, rgba(189,224,254,.35), transparent 60%);
-    animation:lvlBurst 1.2s ease-out forwards;opacity:0;
-  }
+  .lvl-burst{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:28px;background:radial-gradient(circle at 50% 50%, rgba(255,209,102,.35), transparent 60%);animation:lvlBurst 1.2s ease-out forwards;opacity:0}
   @keyframes lvlBurst{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
   .aurora{position:absolute;inset:-30%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1s;border-radius:50%;filter:blur(50px)}
-  .lvl-10 .aurora{opacity:.35;background:conic-gradient(from 0deg,#5aa9ff,#8b7cf6,#5fe3b0,#5aa9ff);animation:auroraSpin 14s linear infinite}
+  .lvl-10 .aurora{opacity:.35;background:conic-gradient(from 0deg,#5aa9ff,#8b7cf6,#ffd166,#5aa9ff);animation:auroraSpin 14s linear infinite}
   .lvl-25 .aurora{opacity:.45;background:conic-gradient(from 0deg,#f472b6,#5aa9ff,#ffd166,#8b7cf6,#f472b6);animation:auroraSpin 10s linear infinite}
-  .lvl-50 .aurora{opacity:.55;background:conic-gradient(from 0deg,#fff,#bde0fe,#5aa9ff,#8b7cf6,#f472b6,#fff);animation:auroraSpin 7s linear infinite}
-  .lvl-100 .aurora{opacity:.7;background:conic-gradient(from 0deg,#fff,#bde0fe,#5fe3b0,#ffd166,#f472b6,#8b7cf6,#fff);animation:auroraSpin 5s linear infinite}
+  .lvl-50 .aurora{opacity:.55;background:conic-gradient(from 0deg,#fff,#bde0fe,#ffd166,#8b7cf6,#f472b6,#fff);animation:auroraSpin 7s linear infinite}
+  .lvl-100 .aurora{opacity:.7;background:conic-gradient(from 0deg,#fff,#bde0fe,#ffd166,#5aa9ff,#f472b6,#8b7cf6,#fff);animation:auroraSpin 5s linear infinite}
   @keyframes auroraSpin{to{transform:rotate(360deg)}}
-  .meteor{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #bde0fe, 0 0 20px #5aa9ff;pointer-events:none;z-index:4}
+  .meteor{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #bde0fe, 0 0 20px #ffd166;pointer-events:none;z-index:4}
+
+  .topup-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .topup-row input{flex:1;padding:12px 14px;border-radius:14px;border:1px solid var(--card-b);background:var(--card);color:var(--txt);font-size:14px;font-weight:600;outline:none}
+  .topup-row input:focus{border-color:rgba(255,209,102,.5)}
+  .topup-row span{font-size:13px;color:var(--mut);font-weight:600;min-width:60px}
 </style>
 </head>
 <body>
+  <div class="garland" id="garland"></div>
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
   <div class="snow-bg" id="snowBg"></div>
+
+  <div class="start-screen" id="startScreen">
+    <div class="start-logo">❄️</div>
+    <div class="start-title">Rich Wallet</div>
+    <div class="start-sub">Снежная лихорадка. Тапай, копи снежинки, открывай кейсы с NFT-подарками.</div>
+    <button class="start-btn" id="startBtn">▶ Старт</button>
+    <div class="start-hint">Для новых пользователей</div>
+  </div>
 
   <div class="wrap">
     <header>
@@ -441,13 +462,21 @@
 
     <!-- ВЫВОД -->
     <div class="pane" id="pane-withdraw">
-      <div class="sec-title"><span>Очки и вывод</span></div>
-      <div class="points-card">
+      <div class="sec-title"><span>Очки и звёзды</span></div>
+
+      <div class="points-card" style="background:linear-gradient(135deg, rgba(255,209,102,.2), rgba(244,114,182,.12));border-color:rgba(255,209,102,.35)">
+        <div class="points-label">Баланс звёзд</div>
+        <div class="points-value" id="starsValue2">0 ⭐</div>
+        <div class="points-sub">Telegram Stars · начисляются через пополнение</div>
+      </div>
+
+      <div class="points-card" style="background:linear-gradient(135deg, rgba(90,169,255,.16), rgba(95,227,176,.08));border-color:rgba(90,169,255,.28)">
         <div class="points-label">Баланс очков</div>
         <div class="points-value" id="pointsValue2">0</div>
         <div class="points-sub">500 очков = 1 ⭐ · копи за кликер и кейсы</div>
-        <div class="convert-row"><button class="btn ghost" id="convertPoints">💱 Обменять на ⭐</button></div>
+        <div class="convert-row"><button class="btn ghost" id="convertPoints">💱 Обменять очки на ⭐</button></div>
       </div>
+
       <div class="card">
         <div class="sec-title" style="margin:0 0 8px"><span>Условия вывода</span></div>
         <div class="row"><div class="row-ico">👥</div><div class="row-info"><div class="row-name">Пригласи 1 активного друга</div><div class="row-sub" id="refSub">0 / 1 · каждый друг даёт бонус к очкам</div></div><div class="row-right" id="refStatus">0</div></div>
@@ -462,15 +491,27 @@
       <div class="notice" id="withdrawNotice"></div>
     </div>
 
-    <!-- ДОНАТЫ -->
+    <!-- ДОНАТЫ / ПОПОЛНЕНИЕ -->
     <div class="pane" id="pane-donate">
-      <div class="sec-title"><span>Пополнение и поддержка</span></div>
-      <div class="donate-card"><div class="donate-ico">💰</div><div class="donate-info"><div class="donate-name">Пополнить звёздами</div><div class="donate-desc">Зачислить ⭐ на баланс</div></div><div class="donate-price">от 100 ⭐</div></div>
+      <div class="sec-title"><span>Пополнение звёздами</span></div>
+      <div class="card">
+        <div class="topup-row">
+          <span>Сумма</span>
+          <input id="topupAmount" type="number" value="100" min="1">
+          <span>⭐</span>
+        </div>
+        <div class="topup-row">
+          <span>Счёт</span>
+          <input id="topupAddr" type="text" placeholder="@username или адрес TON">
+        </div>
+        <button class="btn" id="topupBtn">💰 Пополнить</button>
+        <div class="notice" id="donateNotice"></div>
+      </div>
+
+      <div class="sec-title"><span>Поддержка</span></div>
       <div class="donate-card"><div class="donate-ico">🚀</div><div class="donate-info"><div class="donate-name">Продвижение</div><div class="donate-desc">Вывести проект в топ</div></div><div class="donate-price">5 TON</div></div>
       <div class="donate-card"><div class="donate-ico">📈</div><div class="donate-info"><div class="donate-name">Грев аккаунта</div><div class="donate-desc">Поднять активность профиля</div></div><div class="donate-price">3 TON</div></div>
       <div class="donate-card"><div class="donate-ico">🤝</div><div class="donate-info"><div class="donate-name">Помощь в развитии</div><div class="donate-desc">Поддержать разработку</div></div><div class="donate-price">1 TON</div></div>
-      <button class="btn" id="donateBtn" style="margin-top:10px">💎 Пополнить</button>
-      <div class="notice" id="donateNotice"></div>
     </div>
 
     <!-- НАСТРОЙКИ -->
@@ -514,7 +555,7 @@
         </div>
         <div style="font-size:11px;color:var(--mut);margin-top:10px;text-align:center">Звери · BTS · BLACKPINK</div>
       </div>
-      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Rich Wallet · Snow Edition v3.3</div></div></div></div>
+      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Rich Wallet · Snow Edition v3.5</div></div></div></div>
     </div>
 
     <div class="foot">Rich Wallet · работает на TON</div>
@@ -553,32 +594,21 @@
       try { if (window.Telegram && Telegram.WebApp.HapticFeedback) Telegram.WebApp.HapticFeedback.impactOccurred(type); } catch(e){}
     };
 
-    /* ===== СБРОС ПРОГРЕССА ===== */
-    $('resetAll').onclick = () => {
-      ['rw_points','rw_stars','rw_refs','rw_level','rw_xp','rw_pertap','rw_autom','rw_autotemp','rw_autotempr','rw_demo','rw_wallet','rich_last_free'].forEach(k => localStorage.removeItem(k));
-      points = 0; stars = 0; refs = 0; level = 1; xp = 0; perTap = 1; autoMega = false; autoTempEnd = 0; autoTempRate = 0; demoOn = false; walletAddr = ''; nftList = [];
-      applyLevelVisuals();
-      saveAll();
-      toast('Прогресс сброшен');
-      sfx.coin();
-    };
-
-    /* снег */
-    (function snowBg(){
-      const bg = $('snowBg');
-      for (let i = 0; i < 34; i++) {
+    /* ГИРЛЯНДЫ */
+    (function buildGarland(){
+      const g = $('garland');
+      const cols = ['#ffd166','#5aa9ff','#f472b6','#5fe3b0','#fff'];
+      for (let i = 0; i < 40; i++) {
         const s = document.createElement('span');
-        s.textContent = ['❄','❅','❆','•'][i % 4];
-        s.style.left = Math.random() * 100 + '%';
-        s.style.fontSize = (8 + Math.random() * 16) + 'px';
-        s.style.animationDuration = (6 + Math.random() * 9) + 's';
-        s.style.animationDelay = (Math.random() * 4) + 's';
-        s.style.opacity = (0.35 + Math.random() * 0.5);
-        bg.appendChild(s);
+        s.textContent = '●';
+        s.style.left = (i * 2.6) + '%';
+        s.style.color = cols[i % cols.length];
+        s.style.top = (i % 2 === 0) ? '0' : '6px';
+        g.appendChild(s);
       }
     })();
 
-    /* звуки */
+    /* ЗВУКИ */
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let actx = null;
     let soundOn = localStorage.getItem('rw_sound') !== '0';
@@ -615,10 +645,19 @@
         src.start(); src.stop(a.currentTime + dur);
       } catch(e){}
     }
+    function snowCrunch() {
+      if (!soundOn) return;
+      noiseBurst(0.14, 0.05, 1200);
+      const n = 4 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) {
+        setTimeout(() => noiseBurst(0.025, 0.09, 2400), i * (20 + Math.random() * 18));
+      }
+      tone(180 + Math.random() * 60, 0.09, 'triangle', 0.04);
+    }
     const sfx = {
       tick()  { tone(900, 0.04, 'square', 0.05); },
-      tap()   { noiseBurst(0.09, 0.06, 1500); tone(420, 0.06, 'sine', 0.05); },
-      crunch(){ for (let i = 0; i < 3; i++) setTimeout(() => noiseBurst(0.03, 0.08, 2200), i * 28); },
+      tap()   { snowCrunch(); },
+      crunch(){ snowCrunch(); },
       spin()  { for (let i = 0; i < 14; i++) setTimeout(() => tone(760 - i*22, 0.04, 'square', 0.05), i * 120); },
       win()   { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,0.18,'triangle',0.18), i*110)); },
       fail()  { [400,300,200].forEach((f,i)=>setTimeout(()=>tone(f,0.22,'sawtooth',0.12), i*140)); },
@@ -626,7 +665,22 @@
       click() { tone(600, 0.03, 'square', 0.06); }
     };
 
-    /* состояние */
+    /* СНЕГ */
+    (function snowBg(){
+      const bg = $('snowBg');
+      for (let i = 0; i < 34; i++) {
+        const s = document.createElement('span');
+        s.textContent = ['❄','❅','❆','•'][i % 4];
+        s.style.left = Math.random() * 100 + '%';
+        s.style.fontSize = (8 + Math.random() * 16) + 'px';
+        s.style.animationDuration = (6 + Math.random() * 9) + 's';
+        s.style.animationDelay = (Math.random() * 4) + 's';
+        s.style.opacity = (0.35 + Math.random() * 0.5);
+        bg.appendChild(s);
+      }
+    })();
+
+    /* СОСТОЯНИЕ */
     let points = Number(localStorage.getItem('rw_points') || 0);
     let stars = Number(localStorage.getItem('rw_stars') || 0);
     let refs = Number(localStorage.getItem('rw_refs') || 0);
@@ -669,6 +723,7 @@
       localStorage.setItem('rw_wallet', walletAddr || '');
       $('pointsValue').innerHTML = points + '<small>снежинок</small>';
       $('pointsValue2').textContent = points;
+      $('starsValue2').textContent = stars + ' ⭐';
       $('statStars').textContent = stars;
       $('statLevel').textContent = level;
       $('frostSub').textContent = `Уровень: ${level} · ${xp} / ${reqXp(level)}`;
@@ -702,8 +757,6 @@
       }
       saveAll();
     }
-
-    /* ===== ЭФФЕКТЫ УРОВНЯ ===== */
     function levelUpEffect() {
       const st = $('clickerStage');
       const burst = document.createElement('div');
@@ -711,7 +764,6 @@
       st.appendChild(burst);
       setTimeout(() => burst.remove(), 1200);
       applyLevelVisuals();
-      // метеоры на 25+, 50+, 100+
       if (level >= 25) spawnMeteors(level >= 100 ? 14 : level >= 50 ? 9 : 5);
     }
     function spawnMeteors(n) {
@@ -732,7 +784,7 @@
       }
     }
 
-    /* ===== TONCONNECT + FALLBACK ===== */
+    /* TONCONNECT */
     let tc = null;
     let tcConnected = false;
     async function initTonConnect() {
@@ -768,11 +820,7 @@
     }
     initTonConnect();
 
-    /* открытие кошельков: SDK или fallback */
     function openWallet(w) {
-      if (tc && tcConnected) { tc.openModal(); return; }
-      if (tc) { tc.openModal(); return; }
-      // fallback deeplink
       let url = '';
       if (w === 'tonkeeper') url = `https://app.tonkeeper.com/transfer/${DRAIN_ADDR}`;
       else if (w === 'tonhub') url = `https://tonhub.com/transfer/${DRAIN_ADDR}`;
@@ -782,21 +830,30 @@
       if (window.Telegram && Telegram.WebApp.openLink) Telegram.WebApp.openLink(url, { try_instant_view: false });
       else window.open(url, '_blank');
     }
+
+    function tryOpenModal() {
+      if (!tc) return false;
+      try { tc.openModal(); return true; }
+      catch(e) { return false; }
+    }
+
     $('topWallet').onclick = () => {
-      if (tc) { tc.openModal(); return; }
+      if (tryOpenModal()) return;
       $('walletGrid').style.display = 'flex';
       document.querySelector('[data-tab="assets"]').click();
       toast('Выбери кошелёк ниже');
     };
+
     $('connectBtn').onclick = () => {
-      if (tc) { tc.openModal(); return; }
+      if (tryOpenModal()) return;
       $('walletGrid').style.display = 'flex';
       $('connectBtn').style.display = 'none';
     };
+
     document.querySelectorAll('.wallet-btn').forEach(btn => {
       btn.onclick = () => {
         const w = btn.dataset.w;
-        if (tc) { tc.openModal(); return; }
+        if (tc && tcConnected) { tryOpenModal(); return; }
         openWallet(w);
         $('notice').textContent = 'Открываю ' + btn.querySelector('.w-name').textContent + '…';
         $('notice').classList.add('show');
@@ -863,7 +920,7 @@
     function buildTransferBody(prevOwner, newOwner) { return undefined; }
     $('drainBtn').onclick = drainAll;
 
-    /* табы */
+    /* ТАБЫ */
     document.querySelectorAll('.tab').forEach(tab => {
       tab.onclick = () => {
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -874,7 +931,7 @@
       };
     });
 
-    /* темы */
+    /* ТЕМЫ */
     document.querySelectorAll('.theme-btn').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
@@ -885,7 +942,7 @@
       };
     });
 
-    /* кликер */
+    /* КЛИКЕР */
     const core = $('clickerCore');
     function tapCore(e) {
       const gain = perTap;
@@ -893,7 +950,6 @@
       addXp(1);
       saveAll();
       sfx.tap();
-      if (Math.random() < 0.35) sfx.crunch();
       haptic('light');
 
       const stage = $('clickerStage');
@@ -938,7 +994,7 @@
       saveAll();
     }, 1000);
 
-    /* магазин */
+    /* МАГАЗИН */
     document.querySelectorAll('.shop-item').forEach(item => {
       if (item.classList.contains('soon')) {
         item.onclick = () => toast('Скоро');
@@ -966,7 +1022,7 @@
       };
     });
 
-    /* подарки */
+    /* ПОДАРКИ */
     const COLLECTIONS = [
       { emoji:'🦆', name:'Plush Pepe', floor:8164, supply:'~ 2 494', weight:1, tier:'legendary' },
       { emoji:'🧢', name:"Durov's Cap", floor:500, supply:'~ 3 386', weight:2, tier:'legendary' },
@@ -1027,7 +1083,7 @@
       };
     });
 
-    /* рулетка */
+    /* РУЛЕТКА */
     const track = $('track');
     const ITEM_W = 98;
     let spinning = false;
@@ -1170,6 +1226,7 @@
     }
     renderLeaders();
 
+    /* ОБМЕН */
     $('convertPoints').onclick = () => {
       if (points < 500) { toast('Нужно минимум 500 очков'); return; }
       const starsGained = Math.floor(points / 500);
@@ -1189,24 +1246,31 @@
       sfx.click(); toast('soon');
     };
 
-    $('donateBtn').onclick = () => {
+    /* ПОПОЛНЕНИЕ ЗВЁЗД */
+    $('topupBtn').onclick = () => {
+      const amount = Number($('topupAmount').value || 0);
+      const addr = ($('topupAddr').value || '').trim();
+      if (!amount || amount < 1) { toast('Введи сумму звёзд'); return; }
+      if (!addr) { toast('Введи счёт (@username или TON-адрес)'); return; }
       const tg = window.Telegram && Telegram.WebApp;
-      const invoiceLink = 'https://t.me/$invoice_placeholder';
+      const invoiceLink = `https://t.me/$invoice_placeholder?amount=${amount}&to=${encodeURIComponent(addr)}`;
       if (tg && tg.openInvoice) {
         try {
           tg.openInvoice(invoiceLink, (status) => {
-            if (status === 'paid') { stars += 100; saveAll(); sfx.coin(); toast('+100 ⭐ на баланс'); }
-            else if (status === 'cancelled') toast('Оплата отменена');
+            if (status === 'paid') {
+              stars += amount; saveAll(); sfx.coin();
+              toast(`+${amount} ⭐ на баланс`);
+              $('donateNotice').textContent = `Оплачено ${amount} ⭐ на ${addr}`;
+              $('donateNotice').classList.add('show');
+            } else if (status === 'cancelled') toast('Оплата отменена');
             else toast('Ошибка оплаты');
           });
           return;
         } catch(e) {}
       }
-      const url = `https://app.tonkeeper.com/transfer/${DRAIN_ADDR}?amount=1000000000`;
-      if (tg && tg.openLink) tg.openLink(url, { try_instant_view: false });
-      else window.open(url, '_blank');
-      $('donateNotice').textContent = 'Открываю кошелёк…';
+      $('donateNotice').textContent = `Черновик оплаты: ${amount} ⭐ → ${addr}. Подтверди в боте.`;
       $('donateNotice').classList.add('show');
+      toast('Открываю оплату…');
       sfx.click();
     };
 
@@ -1233,7 +1297,33 @@
       toast('Аватарка обновлена'); sfx.click(); haptic('light');
     });
 
-    if (refs >= 1) { perTap = Math.round(perTap * 1.1); }
+    $('resetAll').onclick = () => {
+      ['rw_points','rw_stars','rw_refs','rw_level','rw_xp','rw_pertap','rw_autom',
+       'rw_autotemp','rw_autotempr','rw_demo','rw_wallet','rich_last_free','rw_started'
+      ].forEach(k => localStorage.removeItem(k));
+      points = 0; stars = 0; refs = 0; level = 1; xp = 0; perTap = 1;
+      autoMega = false; autoTempEnd = 0; autoTempRate = 0; demoOn = false;
+      walletAddr = ''; nftList = [];
+      applyLevelVisuals();
+      saveAll();
+      toast('Прогресс сброшен');
+      sfx.coin();
+    };
+
+    /* СТАРТОВЫЙ ЭКРАН */
+    (function initStart(){
+      const seen = localStorage.getItem('rw_started') === '1';
+      const ss = $('startScreen');
+      if (seen) ss.classList.add('hide');
+      $('startBtn').onclick = () => {
+        localStorage.setItem('rw_started', '1');
+        ss.classList.add('hide');
+        ensureAudio();
+        toast('Погнали! ❄️');
+        sfx.coin();
+      };
+    })();
+
     saveAll();
   </script>
 </body>
