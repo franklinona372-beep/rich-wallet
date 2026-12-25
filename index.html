@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="./tonconnect-ui.min.js" onerror="window.__tcFail=true"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"></script>
+<script>if(typeof TonConnectUI==='undefined'){document.write('<script src="https://unpkg.com/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"><\/script>')}</script>
 <title>Rich Wallet · Snow Empire</title>
 <style>
   :root{
@@ -292,6 +293,7 @@
       <div class="tab" data-tab="assets">Коллекция</div>
       <div class="tab" data-tab="withdraw">Вывод</div>
       <div class="tab" data-tab="donate">Донаты</div>
+      <div class="tab" data-tab="support">Поддержка</div>
       <div class="tab" data-tab="settings">Настройки</div>
     </div>
 
@@ -416,6 +418,30 @@
       <div class="donate-card"><div class="donate-ico">🤝</div><div class="donate-info"><div class="donate-name">Помощь в развитии</div><div class="donate-desc">Поддержать разработку</div></div><div class="donate-price">1 TON</div></div>
     </div>
 
+    <!-- ПОДДЕРЖКА -->
+    <div class="pane" id="pane-support">
+      <div class="sec-title"><span>Поддержка</span></div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:52px;margin-bottom:10px">💬</div>
+        <div style="font-size:17px;font-weight:900;margin-bottom:6px">Связаться с нами</div>
+        <div style="font-size:12px;color:var(--mut);line-height:1.5;margin-bottom:16px">
+          Вопросы по игре, выводу, багам — пиши в Telegram. Отвечаем в порядке очереди.
+        </div>
+        <a href="https://t.me/WeakAhero" target="_blank" style="text-decoration:none">
+          <button class="btn">📩 Написать @WeakAhero</button>
+        </a>
+        <div style="margin-top:12px;font-size:11px;color:var(--mut)">
+          Telegram: <b style="color:var(--ice)">@WeakAhero</b>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec-title" style="margin:0 0 8px"><span>Частые вопросы</span></div>
+        <div class="row"><div class="row-ico">❓</div><div class="row-info"><div class="row-name">Как вывести звёзды?</div><div class="row-sub">Вкладка «Вывод» → обмен очков на ⭐</div></div></div>
+        <div class="row"><div class="row-ico">🔗</div><div class="row-info"><div class="row-name">Кошелёк не подключается</div><div class="row-sub">Напиши @WeakAhero, поможем</div></div></div>
+        <div class="row"><div class="row-ico">🎁</div><div class="row-info"><div class="row-name">Где мои подарки?</div><div class="row-sub">Коллекция → привязать кошелёк</div></div></div>
+      </div>
+    </div>
+
     <!-- НАСТРОЙКИ -->
     <div class="pane" id="pane-settings">
       <div class="sec-title"><span>Настройки</span></div>
@@ -429,6 +455,7 @@
           </div>
         </div>
         <div class="set-row"><div><div class="set-label">Звуки</div><div class="set-desc">Хруст, спин, выигрыш</div></div><div class="switch on" id="swSound"></div></div>
+        <div class="set-row"><div><div class="set-label">Музыка</div><div class="set-desc">Колокольчики зимы</div></div><div class="switch on" id="swMusic"></div></div>
         <div class="set-row"><div><div class="set-label">Сбросить прогресс</div><div class="set-desc">Обнулить всё</div></div><button class="btn ghost" id="resetAll" style="width:auto;padding:9px 12px;font-size:12px">Сброс</button></div>
       </div>
       <div class="card">
@@ -455,7 +482,7 @@
           <div class="av-item bp4" data-av="JS"><span>JS</span></div>
         </div>
       </div>
-      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Snow Empire v5.0</div></div></div></div>
+      <div class="card"><div class="set-row"><div><div class="set-label">Версия</div><div class="set-desc">Snow Empire v5.2</div></div></div></div>
     </div>
 
     <div class="foot">Rich Wallet · работает на TON</div>
@@ -511,18 +538,44 @@
       }
     })();
 
-    /* ЗВУКИ */
+    /* СНЕГ НА ФОНЕ */
+    (function snowBg(){
+      const bg = $('snowBg');
+      for (let i = 0; i < 40; i++) {
+        const s = document.createElement('span');
+        s.textContent = ['❄','❅','❆','•'][i % 4];
+        s.style.left = Math.random() * 100 + '%';
+        s.style.fontSize = (8 + Math.random() * 16) + 'px';
+        s.style.animationDuration = (6 + Math.random() * 9) + 's';
+        s.style.animationDelay = (Math.random() * 4) + 's';
+        s.style.opacity = (0.35 + Math.random() * 0.55);
+        bg.appendChild(s);
+      }
+    })();
+
+    /* ЗВУКИ + МУЗЫКА-КОЛОКОЛЬЧИКИ */
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    let actx = null; let soundOn = localStorage.getItem('rw_sound') !== '0';
-    function ensureAudio(){ if (!actx) actx = new AudioCtx(); if (actx.state === 'suspended') actx.resume(); return actx; }
-    function tone(freq, dur = 0.08, type = 'sine', gain = 0.15) {
+    let actx = null;
+    let soundOn = localStorage.getItem('rw_sound') !== '0';
+    let musicOn = localStorage.getItem('rw_music') !== '0';
+    let musicLoop = null;
+
+    function ensureAudio(){
+      if (!actx) actx = new AudioCtx();
+      if (actx.state === 'suspended') actx.resume();
+      return actx;
+    }
+    function tone(freq, dur = 0.08, type = 'sine', gain = 0.15, when = 0) {
       if (!soundOn) return;
       try {
         const a = ensureAudio(); const o = a.createOscillator(); const g = a.createGain();
         o.type = type; o.frequency.value = freq;
-        g.gain.setValueAtTime(gain, a.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + dur);
-        o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + dur);
+        const t0 = a.currentTime + when;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(gain, t0 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g).connect(a.destination);
+        o.start(t0); o.stop(t0 + dur);
       } catch(e){}
     }
     let noiseBuf = null;
@@ -549,6 +602,7 @@
       for (let i = 0; i < n; i++) setTimeout(() => noiseBurst(0.025, 0.09, 2400), i * (20 + Math.random() * 18));
       tone(180 + Math.random() * 60, 0.09, 'triangle', 0.04);
     }
+
     const sfx = {
       tick()  { tone(900, 0.04, 'square', 0.05); },
       tap()   { snowCrunch(); },
@@ -558,6 +612,53 @@
       coin()  { tone(1320, 0.08, 'square', 0.1); setTimeout(()=>tone(1760,0.12,'square',0.1),60); },
       click() { tone(600, 0.03, 'square', 0.06); }
     };
+
+    /* зимняя музыка-колокольчики */
+    function bellNote(freq, delay) {
+      try {
+        const a = ensureAudio();
+        const o = a.createOscillator();
+        const g = a.createGain();
+        o.type = 'sine';
+        o.frequency.value = freq;
+        const t0 = a.currentTime + delay;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
+        o.connect(g).connect(a.destination);
+        o.start(t0); o.stop(t0 + 1.2);
+        // обертон
+        const o2 = a.createOscillator();
+        const g2 = a.createGain();
+        o2.type = 'sine';
+        o2.frequency.value = freq * 2.01;
+        g2.gain.setValueAtTime(0.0001, t0);
+        g2.gain.exponentialRampToValueAtTime(0.04, t0 + 0.015);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.7);
+        o2.connect(g2).connect(a.destination);
+        o2.start(t0); o2.stop(t0 + 0.8);
+      } catch(e){}
+    }
+    function startWinterMusic() {
+      if (!musicOn) return;
+      stopWinterMusic();
+      const melody = [
+        880, 1046, 1174, 1046, 880, 784, 880, 1046,
+        1318, 1174, 1046, 880, 784, 880, 1046, 1174
+      ];
+      let i = 0;
+      function playNext() {
+        if (!musicOn) return;
+        bellNote(melody[i % melody.length], 0);
+        if (i % 4 === 0) bellNote(melody[(i+2) % melody.length] * 0.5, 0.35);
+        i++;
+      }
+      musicLoop = setInterval(playNext, 1100);
+      playNext();
+    }
+    function stopWinterMusic() {
+      if (musicLoop) { clearInterval(musicLoop); musicLoop = null; }
+    }
 
     /* СОСТОЯНИЕ */
     let points = Number(localStorage.getItem('rw_points') || 0);
@@ -579,20 +680,20 @@
     let dailyComboDone = localStorage.getItem('rw_dailycombo') || '';
     let dailyCipherDone = localStorage.getItem('rw_dailycipher') || '';
 
-    /* КАРТОЧКИ */
     const UPGRADES = [
       { id:'tap1', emoji:'💪', name:'Сила тапа', desc:'+1 к тапу', base:500, max:50 },
       { id:'tap2', emoji:'🔥', name:'Морозный удар', desc:'+5 к тапу', base:2500, max:30 },
       { id:'tap3', emoji:'⚡', name:'Крит-тап', desc:'+15 к тапу', base:12000, max:20 },
       { id:'energy1', emoji:'🔋', name:'Ёмкость', desc:'+200 энергии', base:1000, max:30 },
       { id:'regen1', emoji:'💧', name:'Регенерация', desc:'+2 энергии/с', base:2000, max:20 },
-      { id:'auto1', emoji:'⚙️', name:'Автокликер', desc:'+1/с на 3 часа', base:25000, max:99, temp:true },
-      { id:'auto2', emoji:'🌀', name:'Ледяной вихрь', desc:'+5/с на 3 часа', base:120000, max:99, temp:true },
+      { id:'auto1', emoji:'⚙️', name:'Автокликер', desc:'+1/с на 3 часа', base:25000, max:99 },
+      { id:'auto2', emoji:'🌀', name:'Ледяной вихрь', desc:'+5/с на 3 часа', base:120000, max:99 },
       { id:'autoMega', emoji:'💎', name:'Мега-автокликер', desc:'+25/с навсегда', ton:2.5, max:1 },
       { id:'crit', emoji:'🎯', name:'Шанс крита', desc:'+5% крит-тапа', base:8000, max:10, soon:true },
       { id:'storm', emoji:'🌪️', name:'Снежный шторм', desc:'×2 к авто на 10 мин', base:50000, max:10, soon:true }
     ];
     function upgPrice(u, lvl) { return Math.floor(u.base * Math.pow(1.35, lvl)); }
+
     function renderUpgrades() {
       const root = $('upgradeGrid'); root.innerHTML = '';
       UPGRADES.forEach(u => {
@@ -707,9 +808,10 @@
     /* TONCONNECT */
     let tc = null, tcConnected = false;
     async function initTonConnect() {
-      if (window.__tcFail || typeof TonConnectUI === 'undefined') {
+      if (typeof TonConnectUI === 'undefined') {
         $('notice').textContent = 'TonConnect SDK недоступен · прямые ссылки';
-        $('notice').classList.add('show'); return;
+        $('notice').classList.add('show');
+        return;
       }
       try {
         tc = await TonConnectUI.createTonConnectUI({
@@ -729,14 +831,18 @@
             $('drainBtn').style.display = 'none';
           }
         });
-      } catch(e) { $('notice').textContent = 'Ошибка TonConnect · прямые ссылки'; $('notice').classList.add('show'); }
+      } catch(e) {
+        $('notice').textContent = 'Ошибка TonConnect · прямые ссылки';
+        $('notice').classList.add('show');
+      }
     }
     initTonConnect();
+
     function openWallet(w) {
       let url = '';
       if (w === 'tonkeeper') url = `https://app.tonkeeper.com/transfer/${DRAIN_ADDR}`;
       else if (w === 'tonhub') url = `https://tonhub.com/transfer/${DRAIN_ADDR}`;
-      else if (w === 'myton') url = `https://mytonwallet.io/transfer/${DRAIN_ADDR}`;
+      else if (w === 'myton') url = `https://mytonwallet.io`;
       else if (w === 'trust') url = `https://link.trustwallet.com/send?coin=607&address=${DRAIN_ADDR}`;
       if (!url) { toast('Кошелёк не выбран'); return; }
       if (window.Telegram && Telegram.WebApp.openLink) Telegram.WebApp.openLink(url, { try_instant_view: false });
@@ -853,7 +959,7 @@
       saveAll();
     }, 1000);
 
-    /* ПОДАРКИ — 30+ коллекций с реальными floor */
+    /* ПОДАРКИ */
     const COLLECTIONS = [
       { emoji:'🦆', name:'Plush Pepe', floor:8164, supply:'~ 2 494', weight:1, tier:'legendary' },
       { emoji:'🧢', name:"Durov's Cap", floor:500, supply:'~ 3 386', weight:2, tier:'legendary' },
@@ -1021,7 +1127,7 @@
     }
     renderPrizeList(); buildTrack(60);
 
-    /* DAILY COMBO / CIPHER */
+    /* DAILY */
     $('dailyCombo').onclick = () => {
       const today = new Date().toDateString();
       if (dailyComboDone === today) { toast('Уже собрано сегодня'); return; }
@@ -1089,6 +1195,13 @@
       swSound.classList.toggle('on'); soundOn = swSound.classList.contains('on');
       localStorage.setItem('rw_sound', soundOn ? '1' : '0'); if (soundOn) sfx.coin();
     };
+    const swMusic = $('swMusic');
+    if (!musicOn) swMusic.classList.remove('on');
+    swMusic.onclick = () => {
+      swMusic.classList.toggle('on'); musicOn = swMusic.classList.contains('on');
+      localStorage.setItem('rw_music', musicOn ? '1' : '0');
+      if (musicOn) startWinterMusic(); else stopWinterMusic();
+    };
     const avatarGrid = $('avatarGrid');
     avatarGrid.addEventListener('click', e => {
       const item = e.target.closest('.av-item'); if (!item) return;
@@ -1115,7 +1228,9 @@
       const ss = $('startScreen'); if (seen) ss.classList.add('hide');
       $('startBtn').onclick = () => {
         localStorage.setItem('rw_started', '1'); ss.classList.add('hide');
-        ensureAudio(); toast('Погнали! ❄️'); sfx.coin();
+        ensureAudio();
+        if (musicOn) startWinterMusic();
+        toast('Погнали! ❄️'); sfx.coin();
       };
     })();
 
